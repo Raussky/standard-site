@@ -368,13 +368,11 @@ a.fact:hover .d{color:var(--signal-text)}
 .cell .v{font-size:19px;font-weight:500;line-height:1.4}
 .cell a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
 .cell a:hover{color:var(--signal-text)}
-/* карта 2ГИС: пока не нажали, не перехватывает прокрутку страницы колесом и пальцем */
-.map{position:relative;margin-top:40px;height:clamp(320px,40vw,460px);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
-.map iframe{display:block;width:100%;height:100%;border:0}
-.map-on{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:16px;border:0;background:transparent;cursor:pointer}
-.map-on span{padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:500 13px/1.2 'Fira Mono',ui-monospace,monospace}
-.map.on .map-on{display:none}
-@media (max-width:760px){.map{height:460px}}
+/* статичная карта 2ГИС: обычная картинка, работает в любом браузере, нажатие открывает фирму в 2ГИС */
+.map{position:relative;display:block;margin-top:40px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#F3EFE3}
+.map img{display:block;width:100%;height:auto}
+.map-go{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:10px 14px;border-radius:6px;background:var(--signal);color:#fff;font:600 15px/1.2 'Fira Sans',system-ui,sans-serif;white-space:nowrap;transition:background .2s}
+.map:hover .map-go{background:#B32612}
 .ft{border-top:1px solid var(--line);padding:32px 0 40px;font-size:14px;color:var(--muted)}
 .ft-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
 
@@ -463,8 +461,8 @@ a.fact:hover .d{color:var(--signal-text)}
   <section class="vband">
     <div class="vband-v">
       <!-- без autoplay: app.js запускает видео, только если не включено «уменьшить движение» -->
-      <video muted loop playsinline preload="auto" poster="assets/camry-poster.jpg" role="img" aria-label="{{a11y.scene}}">
-        <source src="assets/camry-drive.mp4?v=2" type="video/mp4">
+      <video muted loop playsinline preload="auto" poster="assets/camry-poster.jpg?v=3" role="img" aria-label="{{a11y.scene}}">
+        <source src="assets/camry-drive.mp4?v=3" type="video/mp4">
       </video>
     </div>
     <div class="wrap vband-in">
@@ -827,11 +825,14 @@ a.fact:hover .d{color:var(--signal-text)}
           <a class="lnk" href="https://2gis.kz/aktau/firm/70000001050197102" target="_blank" rel="noopener"><span lang="ru">Открыть карту в 2ГИС</span><span lang="kk">Картаны 2ГИС-те ашу</span></a>
         </div>
       </div>
-      <!-- виджет 2ГИС «фирма на карте», тот же iframe, что строит их DGWidgetLoader.js, но тянется на всю ширину -->
-      <div class="map">
-        <iframe src="https://widgets.2gis.com/widget?type=firmsonmap&amp;options=%7B%22pos%22%3A%7B%22lat%22%3A43.644424%2C%22lon%22%3A51.178673%2C%22zoom%22%3A17%7D%2C%22opt%22%3A%7B%22city%22%3A%22aktau%22%7D%2C%22org%22%3A%2270000001050197102%22%7D" title="{{a11y.map}}" loading="lazy"></iframe>
-        <button type="button" class="map-on"><span lang="ru">Нажмите, чтобы двигать карту</span><span lang="kk">Картаны жылжыту үшін басыңыз</span></button>
-      </div>
+      <a class="map" href="https://2gis.kz/aktau/firm/70000001050197102" target="_blank" rel="noopener">
+        <picture>
+          <source media="(max-width:560px)" srcset="https://static.maps.2gis.com/1.0?s=400x460&amp;c=43.644424,51.178673&amp;z=17&amp;pt=43.644424,51.178673~k:p~c:rd" width="400" height="460">
+          <source media="(max-width:1000px)" srcset="https://static.maps.2gis.com/1.0?s=800x460&amp;c=43.644424,51.178673&amp;z=17&amp;pt=43.644424,51.178673~k:p~c:rd" width="800" height="460">
+          <img src="https://static.maps.2gis.com/1.0?s=1280x460&amp;c=43.644424,51.178673&amp;z=17&amp;pt=43.644424,51.178673~k:p~c:rd" alt="{{a11y.map}}" width="1280" height="460" loading="lazy">
+        </picture>
+        <span class="map-go"><span lang="ru">Построить маршрут в 2ГИС</span><span lang="kk">2ГИС-те бағыт құру</span></span>
+      </a>
       <div class="cta rv" style="margin-top: 40px; animation-name: rv">
         <a class="btn btn-p" href="#podbor">
           <span lang="ru">Подобрать деталь по VIN</span><span lang="kk">Бөлшекті VIN бойынша таңдау</span>

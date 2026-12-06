@@ -201,11 +201,6 @@
       set({ part: e.target.value.slice(0, 120) });
     });
 
-    // Карта начинает ловить мышь и пальцы только после нажатия
-    document.querySelector('.map-on').addEventListener('click', function (e) {
-      e.currentTarget.parentNode.classList.add('on');
-    });
-
     // Точки на машине и строки каталога подсвечивают друг друга
     var hot = function (i) { return function () { set({ hot: i }); }; };
     var cold = function () { set({ hot: -1 }); };
