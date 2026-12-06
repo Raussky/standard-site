@@ -2,7 +2,8 @@
   'use strict';
 
   var PHONE = '77756107077';
-  var S = { lang: 'ru', dark: true, brand: 'Toyota', model: '', vin: '', part: '', kind: 'o', hot: -1 };
+  var S = { lang: 'ru', dark: true, brand: 'Toyota', model: '', vin: '', part: '', hot: -1 };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Группы деталей: [название RU, название KK, описание RU, описание KK]
   var GROUPS = [
@@ -54,8 +55,7 @@
       };
     });
     var hotCat = S.hot >= 0 ? cats[S.hot] : null;
-
-    var kindName = { o: L('оригинал', 'түпнұсқа'), a: L('аналог', 'аналог'), z: L('деталь под заказ', 'тапсырыспен бөлшек') }[S.kind];
+    function kindHref(name) { return wa(hello + L('Интересует ', 'Маған керегі: ') + name + L('. Авто: ', '. Көлік: ')); }
 
     var V = {
       themeCls: dark ? '' : 'light',
@@ -71,7 +71,6 @@
         lang: L('Язык', 'Тіл'),
         theme: L(dark ? 'Включить светлую тему' : 'Включить тёмную тему', dark ? 'Ашық тақырыпты қосу' : 'Қараңғы тақырыпты қосу'),
         models: L('Модели, на которые подбираем запчасти', 'Бөлшек таңдайтын модельдер'),
-        kind: L('Вид детали', 'Бөлшек түрі'),
         scene: L('Белая Toyota Camry едет по трассе в степи на закате', 'Ақ Toyota Camry кешкі далада тас жолмен келе жатыр')
       },
       openCls: open ? 'open' : '',
@@ -98,13 +97,12 @@
       waHello: wa(hello + L('Нужна деталь на Toyota / Lexus.', 'Toyota / Lexus көлігіне бөлшек керек.')),
       capNum: hotCat ? hotCat.n + ' / 07' : '01–07',
       capName: hotCat ? hotCat.name : L('Выберите узел на автомобиле', 'Көліктен торапты таңдаңыз'),
-      isO: S.kind === 'o',
-      isA: S.kind === 'a',
-      isZ: S.kind === 'z',
-      tabO: S.kind === 'o' ? 'on' : '',
-      tabA: S.kind === 'a' ? 'on' : '',
-      tabZ: S.kind === 'z' ? 'on' : '',
-      kindHref: wa(hello + L('Интересует ', 'Маған керегі: ') + kindName + L('. Авто: ', '. Көлік: '))
+      xr: hotCat ? 'xr xr' + (S.hot + 1) : '',
+      kindHref: {
+        o: kindHref(L('оригинал', 'түпнұсқа')),
+        a: kindHref(L('аналог', 'аналог')),
+        z: kindHref(L('деталь под заказ', 'тапсырыспен бөлшек'))
+      }
     };
 
     V.hs = {};
@@ -172,22 +170,31 @@
     seg[0].addEventListener('click', function () { set({ lang: 'ru' }); });
     seg[1].addEventListener('click', function () { set({ lang: 'kk' }); });
 
-    document.querySelector('.ico').addEventListener('click', function () { set({ dark: !S.dark }); });
+    // Смена темы: новая тема раскрывается кругом от кнопки, как свет фар
+    document.querySelector('.ico').addEventListener('click', function (e) {
+      var flip = function () { set({ dark: !S.dark }); };
+      if (!document.startViewTransition || reduced.matches) return flip();
+      var r = e.currentTarget.getBoundingClientRect();
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      document.startViewTransition(flip).ready.then(function () {
+        document.documentElement.animate(
+          { clipPath: ['circle(0 at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      });
+    });
 
     var brands = document.querySelectorAll('.bseg button');
     brands[0].addEventListener('click', function () { set({ brand: 'Toyota' }); });
     brands[1].addEventListener('click', function () { set({ brand: 'Lexus' }); });
-
-    var tabs = document.querySelectorAll('.tab');
-    tabs[0].addEventListener('click', function () { set({ kind: 'o' }); });
-    tabs[1].addEventListener('click', function () { set({ kind: 'a' }); });
-    tabs[2].addEventListener('click', function () { set({ kind: 'z' }); });
 
     document.getElementById('f-model').addEventListener('input', function (e) {
       set({ model: e.target.value.slice(0, 60) });
     });
     document.getElementById('f-vin').addEventListener('input', function (e) {
       set({ vin: e.target.value.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, '').slice(0, 17) });
+      flapTo(S.vin);
     });
     document.getElementById('f-part').addEventListener('input', function (e) {
       set({ part: e.target.value.slice(0, 120) });
@@ -209,13 +216,16 @@
       el.addEventListener('blur', cold);
     });
 
-    // Фары включаются, когда сцена с машинами попадает на экран
+    // Фары включаются, когда сцена с машинами попадает на экран.
+    // Где браузер умеет анимации по прокрутке, машины ведёт CSS, а здесь только снимаем скрытие.
     var stage = document.querySelector('.stage');
     function light() {
       stage.classList.remove('off');
       stage.classList.add('play');
     }
-    if ('IntersectionObserver' in window) {
+    if (window.CSS && CSS.supports('animation-timeline: view()')) {
+      stage.classList.remove('off');
+    } else if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         if (entries.some(function (e) { return e.isIntersecting; })) {
           light();
@@ -226,6 +236,55 @@
     } else {
       light();
     }
+  }
+
+  // VIN как табло: ячейка перелистывается, когда в ней меняется знак; вставленный VIN бежит по очереди
+  var flap = document.querySelector('.flap');
+  for (var i = 0; i < 17; i++) flap.appendChild(document.createElement('i'));
+  function flapTo(v) {
+    var n = 0;
+    Array.prototype.forEach.call(flap.children, function (c, i) {
+      var ch = v[i] || '';
+      if (c.textContent === ch) return;
+      c.textContent = ch;
+      if (ch && !reduced.matches) {
+        c.animate([{ transform: 'rotateX(-90deg)' }, { transform: 'none' }],
+          { duration: 260, delay: 30 * n++, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'backwards' });
+      }
+    });
+  }
+
+  // Цифры набегают с нуля, как одометр, когда попадают на экран
+  function countUp(el) {
+    var fin = el.dataset.to, to = parseFloat(fin), dec = (fin.split('.')[1] || '').length, t0;
+    requestAnimationFrame(function tick(t) {
+      t0 = t0 || t;
+      var k = Math.min((t - t0) / 1400, 1);
+      el.textContent = k < 1 ? (to * (1 - Math.pow(1 - k, 3))).toFixed(dec).padStart(fin.length, '0') : fin;
+      if (k < 1) requestAnimationFrame(tick);
+    });
+  }
+  if ('IntersectionObserver' in window && !reduced.matches) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        co.unobserve(e.target);
+        countUp(e.target);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.cnt').forEach(function (el) {
+      if (!el.getClientRects().length) return; // текст на скрытом языке не трогаем, иначе он останется нулями
+      el.dataset.to = el.textContent;
+      el.textContent = el.textContent.replace(/\d/g, '0');
+      co.observe(el);
+    });
+  }
+
+  // Видео на первом экране запускаем только без «уменьшить движение», иначе остаётся постер
+  var vid = document.querySelector('.vband-v video');
+  if (!reduced.matches) {
+    var playing = vid.play();
+    if (playing) playing.catch(function () {});
   }
 
   collect(document.body);
