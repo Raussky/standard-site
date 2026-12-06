@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Standard — автозапчасти Toyota и Lexus в Актау</title>
+<meta name="description" content="Запчасти для Toyota и Lexus в Актау: оригинал, аналоги и под заказ. Подбор по VIN в WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@500;700&amp;family=Fira+Sans:wght@400;500;600&amp;family=Fira+Sans+Extra+Condensed:wght@600;800&amp;display=swap">
+<style>
+/* Направление: складская этикетка. Графит, белая бирка, одна сигнальная краска. */
+body{margin:0;background:#121518}
+a{color:inherit}
+.page{
+  --paper:#121518;--surface:#1A1E22;--ink:#ECEEEA;--muted:#A3ABB3;--line:#2C3238;
+  --signal:#D12F17;--signal-text:#FF6A55;--sea:#7FBBD6;--ok:#5FCF96;
+  --grid:rgba(236,238,234,.045);
+  --label:#F5F5F1;--label-ink:#15181C;--label-muted:#565D66;--label-line:#C9CCC5;--scene-fade:#121518;--stage-end:#121518;
+  background:var(--paper);color:var(--ink);color-scheme:dark;
+  font-family:'Fira Sans',system-ui,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.6;
+  overflow-x:clip;position:relative;
+}
+.page.light{
+  --paper:#F2F3F0;--surface:#FFFFFF;--ink:#15181C;--muted:#565D66;--line:#D5D8D2;
+  --signal-text:#C4281A;--sea:#1D5670;--ok:#1F7A4D;--grid:rgba(21,24,28,.06);--label:#FFFFFF;--scene-fade:rgba(18,21,24,0);--stage-end:#141414;
+  color-scheme:light;
+}
+.page *{box-sizing:border-box}
+.page sc-for,.page sc-if{display:contents}
+.page:not(.kk) [lang="kk"]{display:none!important}
+.page.kk [lang="ru"]{display:none!important}
+.page :focus-visible{outline:2px solid var(--signal-text);outline-offset:3px;border-radius:2px}
+.page p{margin:0}
+.d{font-family:'Fira Sans Extra Condensed','Arial Narrow',Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+.m{font-family:'Fira Mono',ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:6px;border:1px solid transparent;font:600 17px/1 'Fira Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn svg{flex:none;transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-p{background:var(--signal);color:#fff}
+.btn-p:hover{background:#B32612}
+.btn-s{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-s:hover{background:var(--ink);color:var(--paper)}
+.lnk{color:var(--signal-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.lnk:hover{text-decoration-thickness:2px}
+
+/* шапка */
+.hd{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;min-height:72px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{display:inline-flex;align-items:flex-end;gap:6px;font-size:36px;text-decoration:none;min-height:44px;padding-top:6px}
+.logo i{display:block;width:9px;height:9px;background:var(--signal);margin-bottom:6px}
+.nav{display:flex;gap:4px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:500;font-size:15px;color:var(--muted);transition:color .2s}
+.nav a:hover{color:var(--ink)}
+.tools{display:flex;align-items:center;gap:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{min-width:48px;min-height:42px;padding:0 10px;border:0;background:transparent;color:var(--muted);font:500 13px/1 'Fira Mono',ui-monospace,monospace;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
+.ico:hover{border-color:var(--ink)}
+.hd-tel{font-size:15px;text-decoration:none;white-space:nowrap;padding:0 6px;min-height:44px;display:inline-flex;align-items:center}
+.hd-tel:hover{color:var(--signal-text)}
+.hd-wa{min-height:44px;padding:0 16px;font-size:15px}
+
+/* видео на первом экране: едущая Camry, заголовок в небе над ней */
+.vband{position:relative;overflow:hidden;height:clamp(440px,50vw,760px);background:#121518;color:#ECEEEA;
+  --ink:#ECEEEA;--paper:#121518;--muted:#C9CED3;--line:#3A4047;--signal-text:#FF6A55;--ok:#5FCF96}
+.vband-v{position:absolute;inset:0;display:block}
+.vband-v img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.vband::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(18,21,24,.8) 0%,rgba(18,21,24,.28) 34%,rgba(18,21,24,0) 55%,rgba(18,21,24,0) 72%,rgba(18,21,24,.94) 100%)}
+.vband-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding-top:clamp(20px,2.6vw,36px);padding-bottom:clamp(20px,2.6vw,36px)}
+.vband-top{display:flex;flex-direction:column;gap:14px}
+.vband .h1{display:flex;flex-wrap:wrap;column-gap:.22em;max-width:1100px;font-size:clamp(46px,6.6vw,96px)}
+.page.kk .vband .h1{font-size:clamp(38px,5.3vw,76px)}
+.vband .out{color:transparent;-webkit-text-stroke:2px #ECEEEA;paint-order:normal}
+.vband .cta{animation-delay:.5s}
+@media (max-width:760px){
+  .vband{height:auto;display:flex;flex-direction:column}
+  .vband::after{display:none}
+  .vband-in{order:1;height:auto;gap:18px}
+  .vband-v{position:relative;order:2;aspect-ratio:16 / 9}
+  .vband .out{-webkit-text-stroke-width:1.5px}
+}
+
+/* блок с заявкой */
+.hero{position:relative;padding:clamp(36px,4.4vw,64px) 0 clamp(32px,3.4vw,48px)}
+.hero-bg{position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);animation:drift 40s linear infinite}
+.hero-in{position:relative;display:flex;flex-wrap:wrap;gap:56px clamp(32px,6vw,88px);align-items:flex-start}
+.hero-l{flex:1.5 1 480px;min-width:0;display:flex;flex-direction:column;gap:32px;align-self:center}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
+.dot.open{background:var(--ok);animation:pulse 2.2s ease-out infinite}
+.status b{font-weight:500;color:var(--ink)}
+.h1{margin:0;font-size:clamp(56px,8.4vw,122px)}
+.page.kk .h1{font-size:clamp(42px,6.4vw,92px)}
+.ln{display:block;overflow:hidden;padding:.06em 0 .1em;margin-bottom:-.1em}
+.ln-i{display:block;animation:lineUp .95s cubic-bezier(.2,.8,.2,1) both}
+.ln:nth-child(2) .ln-i{animation-delay:.12s}
+.ln:nth-child(3) .ln-i{animation-delay:.24s}
+.out{color:var(--paper);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+.sq{display:inline-block;width:.16em;height:.16em;background:var(--signal);margin-left:.08em}
+.lead{font-size:clamp(21px,2.3vw,32px);line-height:1.35;max-width:24em;color:var(--muted);animation:fadeUp .8s .45s both}
+.lead b{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;animation:fadeUp .8s .55s both}
+.facts{display:flex;flex-wrap:wrap;gap:20px 40px;padding-top:28px;border-top:1px solid var(--line);animation:fadeUp .8s .65s both}
+.fact{display:flex;flex-direction:column;gap:6px;text-decoration:none;min-height:44px}
+.fact .d{font-size:44px}
+.fact span:last-child{font-size:14px;color:var(--muted)}
+a.fact:hover .d{color:var(--signal-text)}
+
+/* бирка-заявка */
+.tagw{flex:1 1 360px;max-width:460px;min-width:0;position:relative;padding-top:44px}
+.tagw::before{content:"";position:absolute;left:50%;top:-140px;width:1px;height:204px;background:var(--line)}
+.tag{position:relative;background:var(--label);color:var(--label-ink);border:1px solid var(--label-line);border-radius:10px;padding:44px 28px 24px;display:flex;flex-direction:column;gap:18px;transform-origin:50% 20px;transform:rotate(-1.4deg);animation:tagIn 1s .2s cubic-bezier(.2,.9,.25,1.15) both,sway 7s 1.4s ease-in-out infinite alternate;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.tag:hover,.tag:focus-within{animation-play-state:running,paused}
+.hole{position:absolute;left:50%;top:12px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--paper);border:1px solid var(--label-line)}
+.tag-h{display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.06em;color:var(--label-muted);padding-right:20px}
+.tag-t{margin:0;font-size:42px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label,.fld .lab{font:500 12px/1.3 'Fira Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--label-muted)}
+.fld input{width:100%;height:48px;border:0;border-bottom:1px solid var(--label-ink);border-radius:0;background:transparent;color:var(--label-ink);font:500 18px/1 'Fira Sans',system-ui,sans-serif;padding:0 2px}
+.fld input::placeholder{color:#6B7178}
+.fld input:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.fld input.vin{font-family:'Fira Mono',ui-monospace,monospace;letter-spacing:.08em}
+.hint{font-size:13px;color:var(--label-muted);display:flex;justify-content:space-between;gap:12px}
+.hint.ok{color:#1F7A4D}
+.bseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bseg button{min-height:46px;border:1px solid var(--label-ink);border-radius:6px;background:transparent;color:var(--label-ink);font:800 24px/1 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;transition:background .2s,color .2s}
+.bseg button.on{background:var(--label-ink);color:var(--label)}
+.msg{border:1px dashed var(--label-line);border-radius:6px;padding:12px 14px;font-size:13px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;color:var(--label-ink)}
+.tag .btn{width:100%}
+.note{font-size:13px;line-height:1.45;color:var(--label-muted)}
+.bar{height:40px;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,var(--label-ink) 0 2px,transparent 2px 5px,var(--label-ink) 5px 6px,transparent 6px 9px,var(--label-ink) 9px 13px,transparent 13px 15px,var(--label-ink) 15px 16px,transparent 16px 21px,var(--label-ink) 21px 23px,transparent 23px 27px)}
+.bar::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--signal);box-shadow:0 0 12px 2px rgba(209,47,23,.55);animation:scan 3.4s ease-in-out infinite alternate}
+.stamp{position:absolute;right:-40px;top:-22px;width:124px;height:124px;z-index:2;animation:fadeUp .8s .9s both}
+.stamp-r{transform-origin:60px 60px;animation:spin 26s linear infinite}
+
+/* сцена: три машины въезжают по одной, тормозят и включают фары */
+.stage{position:relative;overflow:hidden;aspect-ratio:2.25;background:#101214;view-timeline:--stage block;
+  --lx-l:3%;--lx-w:37%;--lx-b:17%;--lc-l:66%;--lc-w:31%;--lc-b:17%;--cm-l:38%;--cm-w:30%;--cm-b:6%;--hz:57%}
+.stage-sky{position:absolute;left:0;right:0;top:0;height:var(--hz);overflow:hidden}
+.stage-sky img{display:block;width:100%;height:112%;object-fit:cover;object-position:50% 100%}
+.stage-sky::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--scene-fade) 0%,rgba(18,21,24,0) 55%)}
+.stage-ground{position:absolute;left:0;right:0;top:calc(var(--hz) - 1px);bottom:0;background:linear-gradient(#3b2e28 0%,#211b18 22%,#141414 60%,var(--stage-end) 100%)}
+.car3{position:absolute;z-index:2}
+.car3 img{position:relative;display:block;width:100%;height:auto}
+.car3::before{content:"";position:absolute;left:2%;right:2%;bottom:-5%;height:22%;background:radial-gradient(ellipse at center,rgba(0,0,0,.8) 0,rgba(0,0,0,0) 68%)}
+.car3.lx{left:var(--lx-l);width:var(--lx-w);bottom:var(--lx-b)}
+.car3.lc{left:var(--lc-l);width:var(--lc-w);bottom:var(--lc-b)}
+.car3.cm{left:var(--cm-l);width:var(--cm-w);bottom:var(--cm-b);z-index:3;transform-origin:50% 100%}
+.beam3{position:absolute;width:34%;aspect-ratio:1;margin:-17% 0 0 -17%;border-radius:50%;background:radial-gradient(circle,rgba(255,246,226,.9) 0,rgba(255,240,208,.34) 20%,rgba(255,240,208,0) 62%);mix-blend-mode:screen;pointer-events:none}
+.beam3.sm{width:13%;margin:-6.5% 0 0 -6.5%;opacity:.8}
+.stage.off .car3{opacity:0}
+.stage.off .beam3{opacity:0}
+.stage.play .car3.lx{animation:inL 1.5s cubic-bezier(.16,.8,.25,1) both}
+.stage.play .car3.lc{animation:inR 1.5s .35s cubic-bezier(.16,.8,.25,1) both}
+.stage.play .car3.cm{animation:inC 1.6s .8s cubic-bezier(.16,.8,.25,1) both}
+.stage.play .beam3{animation:beamOn 1.3s 2.4s both,beamPulse 4s 3.7s ease-in-out infinite alternate}
+.stage-cap{position:absolute;left:0;right:0;bottom:0;z-index:4;padding-bottom:22px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#ECEEEA}
+@keyframes inL{0%{transform:translateX(-140%);filter:blur(7px);opacity:0}8%{opacity:1}70%{transform:translateX(2.5%) rotate(.8deg);filter:blur(0)}85%{transform:translateX(-.6%) rotate(-.25deg)}100%{transform:none;opacity:1}}
+@keyframes inR{0%{transform:translateX(160%);filter:blur(7px);opacity:0}8%{opacity:1}70%{transform:translateX(-2.5%) rotate(-.8deg);filter:blur(0)}85%{transform:translateX(.6%) rotate(.25deg)}100%{transform:none;opacity:1}}
+@keyframes inC{0%{transform:translateY(-38%) scale(.4);filter:blur(5px);opacity:0}14%{opacity:1}72%{transform:translateY(1.5%) scale(1.025);filter:blur(0)}86%{transform:translateY(-.4%) scale(.995)}100%{transform:none;opacity:1}}
+@keyframes beamOn{0%{opacity:0}25%{opacity:1}40%{opacity:.2}60%,100%{opacity:1}}
+@keyframes beamPulse{from{opacity:1;transform:scale(1)}to{opacity:.74;transform:scale(1.12)}}
+@keyframes skyPar{from{transform:translateY(-6%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.stage-sky img{animation:skyPar linear both;animation-timeline:--stage;animation-range:cover 0% cover 100%}}}
+@media (max-width:760px){.stage{aspect-ratio:1 / 1.02;--lx-l:-7%;--lx-w:62%;--lx-b:52%;--lc-l:47%;--lc-w:55%;--lc-b:52%;--cm-l:13%;--cm-w:74%;--cm-b:19%;--hz:38%}.stage-cap{padding-bottom:14px;font-size:12px}}
+
+/* бегущая строка */
+.mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0}
+.mq-t{display:flex;width:max-content;animation:mq 48s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+.mq-i{display:inline-flex;align-items:center;gap:36px;padding-left:36px;font-size:clamp(34px,4.6vw,60px);white-space:nowrap}
+.mq-i::after{content:"";width:10px;height:10px;background:var(--signal);flex:none}
+
+/* секции */
+.sec{padding:clamp(72px,9vw,128px) 0}
+.sec.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 48px;margin-bottom:clamp(32px,4vw,56px)}
+.h2{margin:0;font-size:clamp(52px,7.4vw,108px);text-wrap:balance}
+.sh p{max-width:26em;color:var(--muted)}
+.kick{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sea);margin-bottom:14px;display:block}
+
+/* группы деталей */
+.rows{border-top:1px solid var(--line)}
+.row{position:relative;display:grid;grid-template-columns:72px minmax(0,1.1fr) minmax(0,1fr) 48px;align-items:center;gap:8px 24px;min-height:100px;padding:18px 8px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .3s}
+.row::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--signal-text);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.row:hover::after,.row:focus-visible::after{transform:scaleX(1)}
+.row-n{font-size:14px;color:var(--muted)}
+.row-t{font-size:clamp(34px,4.2vw,56px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.row:hover .row-t{transform:translateX(14px)}
+.row-x{color:var(--muted);font-size:16px;line-height:1.45}
+.row-a{display:flex;justify-content:flex-end;color:var(--muted);transition:transform .3s,color .3s}
+.row:hover .row-a{transform:translate(4px,-4px);color:var(--signal-text)}
+
+.row.hot::after{transform:scaleX(1)}
+.row.hot .row-t{transform:translateX(14px)}
+.row.hot .row-a{transform:translate(4px,-4px);color:var(--signal-text)}
+
+/* автомобиль с узлами */
+.car{margin:0 0 clamp(28px,4vw,48px)}
+.car-cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;min-height:56px;margin-bottom:8px}
+.car-cap .m{font-size:14px;color:var(--signal-text)}
+.car-cap .d{font-size:clamp(30px,3.6vw,48px)}
+.car-box{position:relative}
+.road{position:absolute;left:0;right:0;top:88.4%;height:2px;background:repeating-linear-gradient(90deg,var(--muted) 0 44px,transparent 44px 80px);animation:road .5s linear infinite}
+.car-st{position:relative;aspect-ratio:900 / 320;width:100%}
+.car-st svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:var(--ink)}
+.f-paper{fill:var(--paper)}
+.f-surf{fill:var(--surface)}
+.f-sig{fill:var(--signal-text)}
+.f-red{fill:var(--signal)}
+.car-b{animation:bob .9s ease-in-out infinite alternate}
+.wh{transform-box:fill-box;transform-origin:center;animation:spin 1.4s linear infinite}
+.spd path{stroke:var(--signal-text);animation:spd 1.1s linear infinite}
+.spd path:nth-child(2){animation-delay:.35s}
+.spd path:nth-child(3){animation-delay:.7s}
+.beam{opacity:.18;animation:beam 3.6s ease-in-out infinite}
+.hs{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:50%}
+.hs b{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;background:var(--signal);color:#fff;font-size:12px;font-weight:700;line-height:28px;text-align:center;transition:transform .25s}
+.hs::before{content:"";position:absolute;width:28px;height:28px;border-radius:50%;border:2px solid var(--signal-text);animation:hsP 2.4s ease-out infinite}
+.hs:nth-of-type(2)::before{animation-delay:.3s}
+.hs:nth-of-type(3)::before{animation-delay:.6s}
+.hs:nth-of-type(4)::before{animation-delay:.9s}
+.hs:nth-of-type(5)::before{animation-delay:1.2s}
+.hs:nth-of-type(6)::before{animation-delay:1.5s}
+.hs:nth-of-type(7)::before{animation-delay:1.8s}
+.hs:hover b,.hs.hot b{transform:scale(1.35)}
+@keyframes road{to{background-position:-80px 0}}
+@keyframes bob{to{transform:translateY(-2px)}}
+@keyframes spd{0%{opacity:0;transform:translateX(30px)}40%{opacity:1}100%{opacity:0;transform:translateX(-30px)}}
+@keyframes beam{0%,100%{opacity:.14}50%{opacity:.26}}
+@keyframes hsP{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@keyframes carIn{from{transform:translateX(-36%)}to{transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .car-st{animation:carIn linear both;animation-timeline:view();animation-range:entry 0% cover 36%}
+  }
+}
+@media (max-width:760px){
+  .hs{width:36px;height:36px;margin:-18px 0 0 -18px}
+  .hs b,.hs::before{width:22px;height:22px}
+  .hs b{line-height:22px;font-size:11px}
+}
+
+/* оригинал / аналог / под заказ */
+.kind{display:flex;flex-wrap:wrap;gap:40px clamp(32px,6vw,96px);align-items:flex-start}
+.kind-l{flex:1 1 380px;min-width:0}
+.tabs{display:flex;flex-direction:column;gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.tab{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:0 8px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--muted);text-align:left;cursor:pointer;font:800 38px/1 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;text-transform:uppercase;transition:color .25s,padding .35s cubic-bezier(.2,.8,.2,1)}
+.tab i{width:12px;height:12px;background:var(--signal);transform:scale(0);transition:transform .3s}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);padding-left:20px}
+.tab.on i{transform:scale(1)}
+.panel{flex:1.2 1 420px;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:20px;animation:fadeUp .45s both}
+.panel .num{font-size:13px;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.panel h3{margin:0;font-size:clamp(40px,4.6vw,64px)}
+.panel p{max-width:32em;font-size:18px}
+
+/* шаги */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:40px 32px;position:relative;padding-top:32px}
+.steps-line{position:absolute;left:0;right:0;top:0;height:2px;background:var(--line)}
+.steps-line i{display:block;height:100%;background:var(--signal-text);transform-origin:left}
+.step{display:flex;flex-direction:column;gap:14px}
+.step .n{font-size:96px;color:var(--paper);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.step h3{margin:0;font-size:38px}
+.step p{color:var(--muted);max-width:26em}
+
+/* оценка */
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:32px clamp(32px,7vw,112px)}
+.rate-n{font-size:clamp(160px,24vw,340px);line-height:.8;flex:0 1 auto}
+.rate-r{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.rate-r p{font-size:19px;max-width:30em}
+.meter{height:10px;background:var(--line);border-radius:2px;overflow:hidden;max-width:420px}
+.meter i{display:block;width:98%;height:100%;background:var(--signal-text);transform-origin:left}
+
+/* контакты */
+.addr{font-size:clamp(44px,6.6vw,96px);margin:0 0 40px;text-wrap:balance}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:0;border-top:1px solid var(--line)}
+.cell{padding:24px 24px 28px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.cell .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cell .v{font-size:19px;font-weight:500;line-height:1.4}
+.cell a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.cell a:hover{color:var(--signal-text)}
+.ft{border-top:1px solid var(--line);padding:32px 0 40px;font-size:14px;color:var(--muted)}
+.ft-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+
+/* движение */
+@keyframes lineUp{from{transform:translateY(112%)}to{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes tagIn{from{opacity:0;transform:translateY(-70px) rotate(-9deg)}to{opacity:1;transform:rotate(-1.4deg)}}
+@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(.5deg)}}
+@keyframes scan{from{left:0}to{left:calc(100% - 2px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes drift{to{background-position:56px 56px,56px 56px}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,207,150,.55)}100%{box-shadow:0 0 0 12px rgba(95,207,150,0)}}
+@keyframes rv{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    .draw{animation:draw linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .page *,.page *::before,.page *::after{animation:none!important;transition:none!important}
+  .mq{overflow-x:auto}
+}
+
+/* узкие экраны */
+@media (max-width:1180px){.stamp{right:-8px;top:-30px;width:104px;height:104px}}
+@media (max-width:980px){.nav{display:none}}
+@media (max-width:760px){
+  .hd-tel{display:none}
+  .tagw{max-width:none}
+  .row{grid-template-columns:44px minmax(0,1fr) 32px;min-height:88px}
+  .row-x{grid-column:2 / 3;grid-row:2}
+  .row-a{grid-column:3;grid-row:1}
+  .cell{padding-right:0}
+}
+@media (max-width:460px){.hd-wa span{display:none}.hd-wa{padding:0;width:44px}.logo{font-size:32px}.out{-webkit-text-stroke-width:3px}}
+
+.sx{display:contents}
+</style>
+</head>
+<body>
+<div id="top" class="page {{themeCls}} {{langCls}}">
+
+  <header class="hd">
+    <div class="wrap hd-in">
+      <a href="#top" class="logo d" aria-label="Standard">Standard<i aria-hidden="true"></i></a>
+      <nav class="nav" aria-label="{{a11y.nav}}">
+        <a href="#zapchasti"><span lang="ru">Запчасти</span><span lang="kk">Бөлшектер</span></a>
+        <a href="#kak-zakazat"><span lang="ru">Как заказать</span><span lang="kk">Тапсырыс беру</span></a>
+        <a href="#otzyvy"><span lang="ru">Оценка</span><span lang="kk">Баға</span></a>
+        <a href="#kontakty"><span lang="ru">Контакты</span><span lang="kk">Байланыс</span></a>
+      </nav>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="{{a11y.lang}}">
+          <button type="button" class="{{ruCls}}" aria-pressed="{{isRu}}">РУС</button>
+          <button type="button" class="{{kkCls}}" aria-pressed="{{isKk}}">ҚАЗ</button>
+        </div>
+        <button type="button" class="ico" aria-label="{{a11y.theme}}">
+          <span class="sx" data-if="isDark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          </span>
+          <span class="sx" data-if="isLight">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+          </span>
+        </button>
+        <a class="hd-tel m" href="tel:+77756107077">+7 775 610 70 77</a>
+        <a class="btn btn-p hd-wa" href="{{waHello}}" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19L4 20z"></path></svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="vband">
+    <picture class="vband-v">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/camry-poster.jpg">
+      <img src="assets/camry-drive.webp" alt="{{a11y.scene}}">
+    </picture>
+    <div class="wrap vband-in">
+      <div class="vband-top">
+        <p class="status m"><span class="dot {{openCls}}" aria-hidden="true"></span><b>{{statusText}}</b><span lang="ru">Актау, 21 мкр, Алем-Т</span><span lang="kk">Ақтау, 21 ш/а, Алем-Т</span></p>
+        <h1 class="h1 d">
+          <span class="ln"><span class="ln-i" lang="ru">Запчасти</span><span class="ln-i" lang="kk">Toyota мен Lexus</span></span>
+          <span class="ln"><span class="ln-i out" lang="ru">Toyota и Lexus</span><span class="ln-i out" lang="kk">қосалқы бөлшектері</span></span>
+          <span class="ln"><span class="ln-i" lang="ru">в Актау<span class="sq" aria-hidden="true"></span></span><span class="ln-i" lang="kk">Ақтауда<span class="sq" aria-hidden="true"></span></span></span>
+        </h1>
+      </div>
+      <div class="cta">
+          <a class="btn btn-p" href="#podbor">
+            <span lang="ru">Подобрать по VIN</span><span lang="kk">VIN бойынша таңдау</span>
+            <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a class="btn btn-s m" href="tel:+77756107077">+7 775 610 70 77</a>
+        </div>
+    </div>
+  </section>
+
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div class="hero-l">
+        
+        
+        <p class="lead" lang="ru"><b>Оригинал, аналоги и детали под заказ.</b> Пришлите VIN-код, подберём деталь под вашу комплектацию и ответим в WhatsApp.</p>
+        <p class="lead" lang="kk"><b>Түпнұсқа, аналог және тапсырыспен әкелінетін бөлшектер.</b> VIN-кодты жіберіңіз, көлігіңізге сай бөлшекті таңдап, WhatsApp-та жауап береміз.</p>
+        
+        <div class="facts">
+          <a class="fact" href="https://2gis.kz/aktau/firm/70000001050197102" target="_blank" rel="noopener">
+            <span class="d">4.9</span>
+            <span lang="ru">оценка в 2ГИС, 111 оценок</span><span lang="kk">2ГИС-тегі баға, 111 баға</span>
+          </a>
+          <div class="fact">
+            <span class="d">09–18</span>
+            <span lang="ru">время работы</span><span lang="kk">жұмыс уақыты</span>
+          </div>
+          <div class="fact">
+            <span class="d"><span lang="ru">Доставка</span><span lang="kk">Жеткізу</span></span>
+            <span lang="ru">по Актау</span><span lang="kk">Ақтау бойынша</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tagw" id="podbor">
+        <svg class="stamp" lang="ru" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="stp-ru" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"></path></defs>
+          <circle cx="60" cy="60" r="59" fill="#D12F17"></circle>
+          <g class="stamp-r"><text font-family="'Fira Sans',Arial,sans-serif" font-size="12.5" font-weight="600" letter-spacing="1.4" fill="#fff"><textPath href="#stp-ru" textLength="278">ОРИГИНАЛ · АНАЛОГ · ПОД ЗАКАЗ ·</textPath></text></g>
+          <text x="60" y="71" text-anchor="middle" font-family="'Fira Sans Extra Condensed','Arial Narrow',sans-serif" font-size="34" font-weight="800" fill="#fff">VIN</text>
+        </svg>
+        <svg class="stamp" lang="kk" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="stp-kk" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"></path></defs>
+          <circle cx="60" cy="60" r="59" fill="#D12F17"></circle>
+          <g class="stamp-r"><text font-family="'Fira Sans',Arial,sans-serif" font-size="12.5" font-weight="600" letter-spacing="1.4" fill="#fff"><textPath href="#stp-kk" textLength="278">ТҮПНҰСҚА · АНАЛОГ · ТАПСЫРЫС ·</textPath></text></g>
+          <text x="60" y="71" text-anchor="middle" font-family="'Fira Sans Extra Condensed','Arial Narrow',sans-serif" font-size="34" font-weight="800" fill="#fff">VIN</text>
+        </svg>
+
+        <div class="tag">
+          <div class="hole" aria-hidden="true"></div>
+          <div class="tag-h m"><span>STANDARD / AKTAU</span><span>{{today}}</span></div>
+          <h2 class="tag-t d"><span lang="ru">Заявка на подбор</span><span lang="kk">Бөлшекке өтінім</span></h2>
+
+          <div class="fld">
+            <span class="lab" id="lab-brand"><span lang="ru">Марка</span><span lang="kk">Марка</span></span>
+            <div class="bseg" role="group" aria-labelledby="lab-brand">
+              <button type="button" class="{{toyotaCls}}" aria-pressed="{{isToyota}}">Toyota</button>
+              <button type="button" class="{{lexusCls}}" aria-pressed="{{isLexus}}">Lexus</button>
+            </div>
+          </div>
+          <div class="fld">
+            <label for="f-model"><span lang="ru">Модель и год</span><span lang="kk">Модель және жылы</span></label>
+            <input id="f-model" type="text" autocomplete="off" placeholder="{{ph.model}}" value="{{model}}">
+          </div>
+          <div class="fld">
+            <label for="f-vin"><span lang="ru">VIN-код</span><span lang="kk">VIN-код</span></label>
+            <input id="f-vin" class="vin" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="JTM•••••••••••••••" value="{{vin}}" aria-describedby="f-vin-hint">
+            <div id="f-vin-hint" class="hint {{vinCls}}"><span>{{vinHint}}</span><span class="m">{{vinLen}}/17</span></div>
+          </div>
+          <div class="fld">
+            <label for="f-part"><span lang="ru">Какая деталь нужна</span><span lang="kk">Қандай бөлшек керек</span></label>
+            <input id="f-part" type="text" autocomplete="off" placeholder="{{ph.part}}" value="{{part}}">
+          </div>
+
+          <div class="fld">
+            <span class="lab"><span lang="ru">Сообщение</span><span lang="kk">Хабарлама</span></span>
+            <div class="msg m" aria-live="polite">{{msg}}</div>
+          </div>
+
+          <a class="btn btn-p" href="{{waHref}}" target="_blank" rel="noopener">
+            <span lang="ru">Отправить в WhatsApp</span><span lang="kk">WhatsApp-қа жіберу</span>
+            <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <p class="note" lang="ru">Откроется WhatsApp с этим текстом. Отправляете вы сами, номер магазина: +7 775 610 70 77.</p>
+          <p class="note" lang="kk">Осы мәтінмен WhatsApp ашылады. Хабарламаны өзіңіз жібересіз, дүкен нөмірі: +7 775 610 70 77.</p>
+          <div class="bar" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stage off">
+    <div class="stage-sky" aria-hidden="true"><img src="assets/sky.jpg" alt=""></div>
+    <div class="stage-ground" aria-hidden="true"></div>
+    <div class="car3 lx">
+      <img src="assets/lexus.webp" alt="Lexus LX">
+      <i class="beam3" style="left: 69.5%; top: 44.5%" aria-hidden="true"></i>
+      <i class="beam3 sm" style="left: 96%; top: 45%" aria-hidden="true"></i>
+    </div>
+    <div class="car3 lc">
+      <img src="assets/lc.webp" alt="Toyota Land Cruiser 200">
+      <i class="beam3" style="left: 37.5%; top: 48%" aria-hidden="true"></i>
+      <i class="beam3 sm" style="left: 3%; top: 49%" aria-hidden="true"></i>
+    </div>
+    <div class="car3 cm">
+      <img src="assets/camry.webp" alt="Toyota Camry">
+      <i class="beam3" style="left: 37.8%; top: 54.7%" aria-hidden="true"></i>
+      <i class="beam3" style="left: 92%; top: 52.3%" aria-hidden="true"></i>
+    </div>
+    <div class="stage-cap m">
+      <div class="wrap">
+        <span lang="ru">Camry, Land Cruiser, Lexus. Детали на Toyota и Lexus в одном месте.</span>
+        <span lang="kk">Camry, Land Cruiser, Lexus. Toyota мен Lexus бөлшектері бір жерде.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mq" aria-label="{{a11y.models}}">
+    <div class="mq-t"><span class="mq-i d">Land Cruiser 300</span><span class="mq-i d">Land Cruiser 200</span><span class="mq-i d">Land Cruiser 100</span><span class="mq-i d">Prado 150</span><span class="mq-i d">Prado 120</span><span class="mq-i d">Camry</span><span class="mq-i d">Corolla</span><span class="mq-i d">RAV4</span><span class="mq-i d">Hilux</span><span class="mq-i d">Highlander</span><span class="mq-i d">4Runner</span><span class="mq-i d">Lexus LX</span><span class="mq-i d">Lexus GX</span><span class="mq-i d">Lexus RX</span><span class="mq-i d">Lexus ES</span><span class="mq-i d">Lexus IS</span><span class="mq-i d" aria-hidden="true">Land Cruiser 300</span><span class="mq-i d" aria-hidden="true">Land Cruiser 200</span><span class="mq-i d" aria-hidden="true">Land Cruiser 100</span><span class="mq-i d" aria-hidden="true">Prado 150</span><span class="mq-i d" aria-hidden="true">Prado 120</span><span class="mq-i d" aria-hidden="true">Camry</span><span class="mq-i d" aria-hidden="true">Corolla</span><span class="mq-i d" aria-hidden="true">RAV4</span><span class="mq-i d" aria-hidden="true">Hilux</span><span class="mq-i d" aria-hidden="true">Highlander</span><span class="mq-i d" aria-hidden="true">4Runner</span><span class="mq-i d" aria-hidden="true">Lexus LX</span><span class="mq-i d" aria-hidden="true">Lexus GX</span><span class="mq-i d" aria-hidden="true">Lexus RX</span><span class="mq-i d" aria-hidden="true">Lexus ES</span><span class="mq-i d" aria-hidden="true">Lexus IS</span>
+    </div>
+  </div>
+
+  <section class="sec" id="zapchasti">
+    <div class="wrap">
+      <div class="sh rv">
+        <div>
+          <span class="kick m"><span lang="ru">Каталог по группам</span><span lang="kk">Топтар бойынша каталог</span></span>
+          <h2 class="h2 d"><span lang="ru">Что у нас есть</span><span lang="kk">Бізде не бар</span></h2>
+        </div>
+        <p lang="ru">Семь групп деталей. Нажмите на точку на автомобиле или на группу в списке, и мы ответим в WhatsApp, что есть в наличии на вашу машину.</p>
+        <p lang="kk">Жеті топ бөлшек. Көліктегі нүктені немесе тізімдегі топты басыңыз, көлігіңізге қоймада не бар екенін WhatsApp-та айтамыз.</p>
+      </div>
+
+      <div class="car">
+        <div class="car-cap" aria-live="polite"><span class="m">{{capNum}}</span><span class="d">{{capName}}</span></div>
+        <div class="car-box">
+          <div class="road" aria-hidden="true"></div>
+          <div class="car-st">
+            <svg viewBox="0 0 900 320" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g class="spd"><path d="M0 110h48"></path><path d="M12 152h30"></path><path d="M0 194h52"></path></g>
+              <path class="beam f-sig" d="M757 148L896 118V214L757 170Z" stroke="none"></path>
+              <g class="car-b">
+                <path class="f-paper" d="M70,200 L70,128 Q70,116 80,112 L92,62 Q96,46 116,46 L452,46 Q474,46 488,60 L548,118 L724,130 Q752,133 757,158 L762,198 Q763,214 748,214 L677,214 A68,68 0 0 0 543,214 L277,214 A68,68 0 0 0 143,214 L84,214 Q70,214 70,200 Z"></path>
+                <path class="f-surf" d="M100,112 L108,68 Q110,60 120,60 L446,60 Q464,60 476,72 L522,116 Z"></path>
+                <path d="M186,60 V113 M300,60 V114 M418,60 L424,115 M300,116 V208 M424,116 L428,208 M250,136 h26 M376,136 h26 M292,224 H528 M150,38 H430 M166,38 v8 M414,38 v8 M742,176 L759,178 M743,188 L760,190"></path>
+                <path class="f-paper" d="M514,108 q4,-14 20,-11 l4,14 Z"></path>
+                <path class="f-sig" d="M722,138 L752,143 L756,164 L728,160 Z" stroke="none"></path>
+                <path class="f-red" d="M70,122 h12 v32 h-12 Z" stroke="none"></path>
+              </g>
+              <g transform="translate(210 226)"><g class="wh"><circle r="50" stroke-width="12"></circle><circle r="27"></circle><path d="M0,0 L0,-27 M0,0 L25.7,-8.3 M0,0 L15.9,21.8 M0,0 L-15.9,21.8 M0,0 L-25.7,-8.3"></path><circle r="6" fill="currentColor"></circle></g></g>
+              <g transform="translate(610 226)"><g class="wh"><circle r="50" stroke-width="12"></circle><circle r="27"></circle><path d="M0,0 L0,-27 M0,0 L25.7,-8.3 M0,0 L15.9,21.8 M0,0 L-15.9,21.8 M0,0 L-25.7,-8.3"></path><circle r="6" fill="currentColor"></circle></g></g>
+            </svg>
+            <a class="hs {{hs.h1.cls}}" style="left: 72.9%; top: 50.6%" href="{{hs.h1.href}}" target="_blank" rel="noopener" aria-label="{{hs.h1.name}}"><b class="m">01</b></a>
+            <a class="hs {{hs.h2.cls}}" style="left: 23.3%; top: 70.6%" href="{{hs.h2.href}}" target="_blank" rel="noopener" aria-label="{{hs.h2.name}}"><b class="m">02</b></a>
+            <a class="hs {{hs.h3.cls}}" style="left: 56.9%; top: 44.4%" href="{{hs.h3.href}}" target="_blank" rel="noopener" aria-label="{{hs.h3.name}}"><b class="m">03</b></a>
+            <a class="hs {{hs.h4.cls}}" style="left: 67.8%; top: 70.6%" href="{{hs.h4.href}}" target="_blank" rel="noopener" aria-label="{{hs.h4.name}}"><b class="m">04</b></a>
+            <a class="hs {{hs.h5.cls}}" style="left: 12.4%; top: 50%" href="{{hs.h5.href}}" target="_blank" rel="noopener" aria-label="{{hs.h5.name}}"><b class="m">05</b></a>
+            <a class="hs {{hs.h6.cls}}" style="left: 46.7%; top: 64.4%" href="{{hs.h6.href}}" target="_blank" rel="noopener" aria-label="{{hs.h6.name}}"><b class="m">06</b></a>
+            <a class="hs {{hs.h7.cls}}" style="left: 80.9%; top: 60%" href="{{hs.h7.href}}" target="_blank" rel="noopener" aria-label="{{hs.h7.name}}"><b class="m">07</b></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="rows">
+        
+          <a class="row rv {{cat1.cls}}" href="{{cat1.href}}" target="_blank" rel="noopener"><span class="row-n m">01</span><span class="row-t d">{{cat1.name}}</span><span class="row-x">{{cat1.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+          <a class="row rv {{cat2.cls}}" href="{{cat2.href}}" target="_blank" rel="noopener"><span class="row-n m">02</span><span class="row-t d">{{cat2.name}}</span><span class="row-x">{{cat2.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+          <a class="row rv {{cat3.cls}}" href="{{cat3.href}}" target="_blank" rel="noopener"><span class="row-n m">03</span><span class="row-t d">{{cat3.name}}</span><span class="row-x">{{cat3.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+          <a class="row rv {{cat4.cls}}" href="{{cat4.href}}" target="_blank" rel="noopener"><span class="row-n m">04</span><span class="row-t d">{{cat4.name}}</span><span class="row-x">{{cat4.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+          <a class="row rv {{cat5.cls}}" href="{{cat5.href}}" target="_blank" rel="noopener"><span class="row-n m">05</span><span class="row-t d">{{cat5.name}}</span><span class="row-x">{{cat5.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+          <a class="row rv {{cat6.cls}}" href="{{cat6.href}}" target="_blank" rel="noopener"><span class="row-n m">06</span><span class="row-t d">{{cat6.name}}</span><span class="row-x">{{cat6.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+          <a class="row rv {{cat7.cls}}" href="{{cat7.href}}" target="_blank" rel="noopener"><span class="row-n m">07</span><span class="row-t d">{{cat7.name}}</span><span class="row-x">{{cat7.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap kind">
+      <div class="kind-l rv">
+        <span class="kick m"><span lang="ru">Три варианта на одну деталь</span><span lang="kk">Бір бөлшекке үш нұсқа</span></span>
+        <h2 class="h2 d"><span lang="ru">Оригинал, аналог или под заказ</span><span lang="kk">Түпнұсқа, аналог немесе тапсырыспен</span></h2>
+        <div class="tabs" role="group" aria-label="{{a11y.kind}}">
+          <button type="button" class="tab {{tabO}}" aria-pressed="{{isO}}"><span><span lang="ru">Оригинал</span><span lang="kk">Түпнұсқа</span></span><i aria-hidden="true"></i></button>
+          <button type="button" class="tab {{tabA}}" aria-pressed="{{isA}}"><span><span lang="ru">Аналог</span><span lang="kk">Аналог</span></span><i aria-hidden="true"></i></button>
+          <button type="button" class="tab {{tabZ}}" aria-pressed="{{isZ}}"><span><span lang="ru">Под заказ</span><span lang="kk">Тапсырыспен</span></span><i aria-hidden="true"></i></button>
+        </div>
+      </div>
+
+      <span class="sx" data-if="isO">
+        <div class="panel">
+          <div class="num m"><span>01 / 03</span><span>00000-00000</span></div>
+          <h3 class="d"><span lang="ru">Оригинал</span><span lang="kk">Түпнұсқа</span></h3>
+          <p lang="ru">Деталь с каталожным номером Toyota или Lexus. Подбираем по VIN, чтобы она подошла именно к вашей комплектации, а не просто к модели.</p>
+          <p lang="kk">Toyota немесе Lexus каталог нөмірі бар бөлшек. Тек модельге емес, дәл сіздің комплектацияңызға келуі үшін VIN бойынша таңдаймыз.</p>
+          <a class="lnk" href="{{kindHref}}" target="_blank" rel="noopener"><span lang="ru">Спросить про оригинал в WhatsApp</span><span lang="kk">Түпнұсқа туралы WhatsApp-та сұрау</span></a>
+        </div>
+      </span>
+      <span class="sx" data-if="isA">
+        <div class="panel">
+          <div class="num m"><span>02 / 03</span><span>00000-00000</span></div>
+          <h3 class="d"><span lang="ru">Аналог</span><span lang="kk">Аналог</span></h3>
+          <p lang="ru">Деталь другого производителя под тот же каталожный номер. Обычно дешевле оригинала. Подскажем, где аналог служит не хуже, а где лучше взять оригинал.</p>
+          <p lang="kk">Сол каталог нөміріне сай басқа өндірушінің бөлшегі. Әдетте түпнұсқадан арзан. Аналог қай жерде кем түспейтінін, қай жерде түпнұсқа алған дұрыс екенін айтамыз.</p>
+          <a class="lnk" href="{{kindHref}}" target="_blank" rel="noopener"><span lang="ru">Спросить про аналог в WhatsApp</span><span lang="kk">Аналог туралы WhatsApp-та сұрау</span></a>
+        </div>
+      </span>
+      <span class="sx" data-if="isZ">
+        <div class="panel">
+          <div class="num m"><span>03 / 03</span><span>00000-00000</span></div>
+          <h3 class="d"><span lang="ru">Под заказ</span><span lang="kk">Тапсырыспен</span></h3>
+          <p lang="ru">Если детали нет в наличии, привезём её под заказ. Цену и срок называем до оплаты, чтобы вы решали с цифрами на руках.</p>
+          <p lang="kk">Бөлшек қоймада болмаса, тапсырыспен әкелеміз. Шешімді нақты сандармен қабылдауыңыз үшін бағасы мен мерзімін төлемге дейін айтамыз.</p>
+          <a class="lnk" href="{{kindHref}}" target="_blank" rel="noopener"><span lang="ru">Заказать деталь в WhatsApp</span><span lang="kk">Бөлшекке WhatsApp-та тапсырыс беру</span></a>
+        </div>
+      </span>
+    </div>
+  </section>
+
+  <section class="sec" id="kak-zakazat">
+    <div class="wrap">
+      <div class="sh rv">
+        <div>
+          <span class="kick m"><span lang="ru">Три шага</span><span lang="kk">Үш қадам</span></span>
+          <h2 class="h2 d"><span lang="ru">Как заказать</span><span lang="kk">Қалай тапсырыс беру</span></h2>
+        </div>
+        <p lang="ru">Корзины и онлайн-оплаты на сайте нет. Вы пишете, мы подбираем, вы забираете деталь.</p>
+        <p lang="kk">Сайтта себет пен онлайн-төлем жоқ. Сіз жазасыз, біз таңдаймыз, сіз бөлшекті аласыз.</p>
+      </div>
+      <div class="steps">
+        <div class="steps-line" aria-hidden="true"><i class="draw"></i></div>
+        <div class="step rv">
+          <span class="n d" aria-hidden="true">01</span>
+          <h3 class="d"><span lang="ru">Пришлите VIN</span><span lang="kk">VIN-кодты жіберіңіз</span></h3>
+          <p lang="ru">VIN-код есть в техпаспорте, под лобовым стеклом слева и на стойке водительской двери. Можно просто прислать фото техпаспорта.</p>
+          <p lang="kk">VIN-код техпаспортта, алдыңғы әйнектің сол жақ астында және жүргізуші есігінің тірегінде жазылған. Техпаспорттың суретін жіберсеңіз де болады.</p>
+        </div>
+        <div class="step rv">
+          <span class="n d" aria-hidden="true">02</span>
+          <h3 class="d"><span lang="ru">Получите варианты</span><span lang="kk">Нұсқаларды алыңыз</span></h3>
+          <p lang="ru">Ответим в WhatsApp: что есть в наличии, оригинал это или аналог и сколько стоит.</p>
+          <p lang="kk">WhatsApp-та жауап береміз: қоймада не бар, түпнұсқа ма, аналог па және бағасы қанша.</p>
+        </div>
+        <div class="step rv">
+          <span class="n d" aria-hidden="true">03</span>
+          <h3 class="d"><span lang="ru">Заберите или закажите доставку</span><span lang="kk">Алып кетіңіз немесе жеткіздіріңіз</span></h3>
+          <p lang="ru">Магазин на рынке Алем-Т в 21-м микрорайоне, первый этаж. По Актау привезём.</p>
+          <p lang="kk">Дүкен 21-шағын аудандағы Алем-Т базарында, бірінші қабатта. Ақтау бойынша жеткізіп береміз.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="otzyvy">
+    <div class="wrap rate">
+      <div class="rate-n d rv" aria-hidden="true">4.9</div>
+      <div class="rate-r rv">
+        <h2 class="h2 d" style="font-size: clamp(44px, 5.4vw, 76px)"><span lang="ru">Оценка 4.9 в 2ГИС</span><span lang="kk">2ГИС-тегі баға 4.9</span></h2>
+        <div class="meter" aria-hidden="true"><i class="draw"></i></div>
+        <p lang="ru">Так магазин оценили покупатели: 111 оценок на ноябрь 2026 года. Отзывы сюда не копируем. Читайте их в 2ГИС, там их нельзя подправить.</p>
+        <p lang="kk">Сатып алушылар дүкенді осылай бағалады: 2026 жылғы қарашадағы 111 баға. Пікірлерді мұнда көшірмейміз. Оларды 2ГИС-тен оқыңыз, ол жерде өзгерту мүмкін емес.</p>
+        <div class="cta" style="animation: none">
+          <a class="btn btn-s" href="https://2gis.kz/aktau/firm/70000001050197102" target="_blank" rel="noopener">
+            <span lang="ru">Читать отзывы в 2ГИС</span><span lang="kk">Пікірлерді 2ГИС-тен оқу</span>
+            <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="kontakty">
+    <div class="wrap">
+      <span class="kick m rv"><span lang="ru">Контакты</span><span lang="kk">Байланыс</span></span>
+      <p class="addr d rv"><span lang="ru">21 мкр, 2/1. Рынок Алем-Т, 1 этаж</span><span lang="kk">21 ш/а, 2/1. Алем-Т базары, 1-қабат</span></p>
+      <div class="info">
+        <div class="cell rv">
+          <span class="k m"><span lang="ru">Время работы</span><span lang="kk">Жұмыс уақыты</span></span>
+          <span class="v m">09:00 – 18:00</span>
+          <span class="status m"><span class="dot {{openCls}}" aria-hidden="true"></span><b>{{statusText}}</b></span>
+        </div>
+        <div class="cell rv">
+          <span class="k m"><span lang="ru">Телефон</span><span lang="kk">Телефон</span></span>
+          <a class="v m" href="tel:+77756107077">+7 775 610 70 77</a>
+          <a class="lnk" href="{{waHello}}" target="_blank" rel="noopener"><span lang="ru">Написать в WhatsApp</span><span lang="kk">WhatsApp-қа жазу</span></a>
+        </div>
+        <div class="cell rv">
+          <span class="k m">Instagram</span>
+          <a class="v" href="https://instagram.com/standard.aktau" target="_blank" rel="noopener">@standard.aktau</a>
+        </div>
+        <div class="cell rv">
+          <span class="k m"><span lang="ru">Как доехать</span><span lang="kk">Қалай жетуге болады</span></span>
+          <span class="v"><span lang="ru">Актау, 21-й микрорайон, 2/1</span><span lang="kk">Ақтау, 21-шағын аудан, 2/1</span></span>
+          <a class="lnk" href="https://2gis.kz/aktau/firm/70000001050197102" target="_blank" rel="noopener"><span lang="ru">Открыть карту в 2ГИС</span><span lang="kk">Картаны 2ГИС-те ашу</span></a>
+        </div>
+      </div>
+      <div class="cta rv" style="margin-top: 40px; animation-name: rv">
+        <a class="btn btn-p" href="#podbor">
+          <span lang="ru">Подобрать деталь по VIN</span><span lang="kk">Бөлшекті VIN бойынша таңдау</span>
+          <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ft">
+    <div class="wrap ft-in">
+      <span lang="ru">© 2026 Standard. Автозапчасти Toyota и Lexus, Актау.</span>
+      <span lang="kk">© 2026 Standard. Toyota мен Lexus қосалқы бөлшектері, Ақтау.</span>
+      <span lang="ru">Toyota и Lexus — товарные знаки их правообладателей.</span>
+      <span lang="kk">Toyota және Lexus — өз иелерінің тауар белгілері.</span>
+    </div>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
