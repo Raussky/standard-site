@@ -368,6 +368,13 @@ a.fact:hover .d{color:var(--signal-text)}
 .cell .v{font-size:19px;font-weight:500;line-height:1.4}
 .cell a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
 .cell a:hover{color:var(--signal-text)}
+/* карта 2ГИС: пока не нажали, не перехватывает прокрутку страницы колесом и пальцем */
+.map{position:relative;margin-top:40px;height:clamp(320px,40vw,460px);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.map iframe{display:block;width:100%;height:100%;border:0}
+.map-on{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:16px;border:0;background:transparent;cursor:pointer}
+.map-on span{padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:500 13px/1.2 'Fira Mono',ui-monospace,monospace}
+.map.on .map-on{display:none}
+@media (max-width:760px){.map{height:460px}}
 .ft{border-top:1px solid var(--line);padding:32px 0 40px;font-size:14px;color:var(--muted)}
 .ft-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
 
@@ -819,6 +826,11 @@ a.fact:hover .d{color:var(--signal-text)}
           <span class="v"><span lang="ru">Актау, 21-й микрорайон, 2/1</span><span lang="kk">Ақтау, 21-шағын аудан, 2/1</span></span>
           <a class="lnk" href="https://2gis.kz/aktau/firm/70000001050197102" target="_blank" rel="noopener"><span lang="ru">Открыть карту в 2ГИС</span><span lang="kk">Картаны 2ГИС-те ашу</span></a>
         </div>
+      </div>
+      <!-- виджет 2ГИС «фирма на карте», тот же iframe, что строит их DGWidgetLoader.js, но тянется на всю ширину -->
+      <div class="map">
+        <iframe src="https://widgets.2gis.com/widget?type=firmsonmap&amp;options=%7B%22pos%22%3A%7B%22lat%22%3A43.644424%2C%22lon%22%3A51.178673%2C%22zoom%22%3A17%7D%2C%22opt%22%3A%7B%22city%22%3A%22aktau%22%7D%2C%22org%22%3A%2270000001050197102%22%7D" title="{{a11y.map}}" loading="lazy"></iframe>
+        <button type="button" class="map-on"><span lang="ru">Нажмите, чтобы двигать карту</span><span lang="kk">Картаны жылжыту үшін басыңыз</span></button>
       </div>
       <div class="cta rv" style="margin-top: 40px; animation-name: rv">
         <a class="btn btn-p" href="#podbor">

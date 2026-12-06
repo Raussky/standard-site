@@ -71,7 +71,8 @@
         lang: L('Язык', 'Тіл'),
         theme: L(dark ? 'Включить светлую тему' : 'Включить тёмную тему', dark ? 'Ашық тақырыпты қосу' : 'Қараңғы тақырыпты қосу'),
         models: L('Модели, на которые подбираем запчасти', 'Бөлшек таңдайтын модельдер'),
-        scene: L('Белая Toyota Camry едет по трассе в степи на закате', 'Ақ Toyota Camry кешкі далада тас жолмен келе жатыр')
+        scene: L('Белая Toyota Camry едет по трассе в степи на закате', 'Ақ Toyota Camry кешкі далада тас жолмен келе жатыр'),
+        map: L('Магазин Standard на карте 2ГИС', 'Standard дүкені 2ГИС картасында')
       },
       openCls: open ? 'open' : '',
       statusText: open
@@ -198,6 +199,11 @@
     });
     document.getElementById('f-part').addEventListener('input', function (e) {
       set({ part: e.target.value.slice(0, 120) });
+    });
+
+    // Карта начинает ловить мышь и пальцы только после нажатия
+    document.querySelector('.map-on').addEventListener('click', function (e) {
+      e.currentTarget.parentNode.classList.add('on');
     });
 
     // Точки на машине и строки каталога подсвечивают друг друга
