@@ -110,7 +110,8 @@ a{color:inherit}
 
 /* блок с заявкой */
 .hero{position:relative;padding:clamp(36px,4.4vw,64px) 0 clamp(32px,3.4vw,48px)}
-.hero-bg{position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);animation:drift 40s linear infinite}
+.hero-bg{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hero-bg::before{content:"";position:absolute;inset:-56px 0 0 -56px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px;animation:drift 40s linear infinite}
 .hero-in{position:relative;display:flex;flex-wrap:wrap;gap:56px clamp(32px,6vw,88px);align-items:flex-start}
 .hero-l{flex:1.5 1 480px;min-width:0;display:flex;flex-direction:column;gap:32px;align-self:center}
 .status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
@@ -156,10 +157,11 @@ a.fact:hover .d{color:var(--signal-text)}
 .msg{border:1px dashed var(--label-line);border-radius:6px;padding:12px 14px;font-size:13px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;color:var(--label-ink)}
 .tag .btn{width:100%}
 .note{font-size:13px;line-height:1.45;color:var(--label-muted)}
-.bar{height:40px;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,var(--label-ink) 0 2px,transparent 2px 5px,var(--label-ink) 5px 6px,transparent 6px 9px,var(--label-ink) 9px 13px,transparent 13px 15px,var(--label-ink) 15px 16px,transparent 16px 21px,var(--label-ink) 21px 23px,transparent 23px 27px)}
+.bar{height:40px;position:relative;overflow:hidden;container-type:inline-size;background:repeating-linear-gradient(90deg,var(--label-ink) 0 2px,transparent 2px 5px,var(--label-ink) 5px 6px,transparent 6px 9px,var(--label-ink) 9px 13px,transparent 13px 15px,var(--label-ink) 15px 16px,transparent 16px 21px,var(--label-ink) 21px 23px,transparent 23px 27px)}
 .bar::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--signal);box-shadow:0 0 12px 2px rgba(209,47,23,.55);animation:scan 3.4s ease-in-out infinite alternate}
 .stamp{position:absolute;right:-40px;top:-22px;width:124px;height:124px;z-index:2;animation:fadeUp .8s .9s both}
-.stamp-r{transform-origin:60px 60px;animation:spin 26s linear infinite}
+.stamp-ring{animation:fadeUp .8s .9s both,spinR 26s linear infinite}
+@keyframes spinR{to{rotate:360deg}}
 /* VIN как табло: каждая ячейка перелистывается при вводе; на 17-м знаке штамп и зелёный штрихкод */
 .vinf{position:relative}
 .flap{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:2px;perspective:300px}
@@ -200,9 +202,9 @@ a.fact:hover .d{color:var(--signal-text)}
 .stage.play .car3.cm{animation:inC 1.6s .8s cubic-bezier(.16,.8,.25,1) both}
 .stage.play .beam3{animation:beamOn 1.3s 2.4s both,beamPulse 4s 3.7s ease-in-out infinite alternate}
 .stage-cap{position:absolute;left:0;right:0;bottom:0;z-index:4;padding-bottom:22px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#ECEEEA}
-@keyframes inL{0%{transform:translateX(-140%);filter:blur(7px);opacity:0}8%{opacity:1}70%{transform:translateX(2.5%) rotate(.8deg);filter:blur(0)}85%{transform:translateX(-.6%) rotate(-.25deg)}100%{transform:none;opacity:1}}
-@keyframes inR{0%{transform:translateX(160%);filter:blur(7px);opacity:0}8%{opacity:1}70%{transform:translateX(-2.5%) rotate(-.8deg);filter:blur(0)}85%{transform:translateX(.6%) rotate(.25deg)}100%{transform:none;opacity:1}}
-@keyframes inC{0%{transform:translateY(-38%) scale(.4);filter:blur(5px);opacity:0}14%{opacity:1}72%{transform:translateY(1.5%) scale(1.025);filter:blur(0)}86%{transform:translateY(-.4%) scale(.995)}100%{transform:none;opacity:1}}
+@keyframes inL{0%{transform:translateX(-140%);opacity:0}8%{opacity:1}70%{transform:translateX(2.5%) rotate(.8deg)}85%{transform:translateX(-.6%) rotate(-.25deg)}100%{transform:none;opacity:1}}
+@keyframes inR{0%{transform:translateX(160%);opacity:0}8%{opacity:1}70%{transform:translateX(-2.5%) rotate(-.8deg)}85%{transform:translateX(.6%) rotate(.25deg)}100%{transform:none;opacity:1}}
+@keyframes inC{0%{transform:translateY(-38%) scale(.4);opacity:0}14%{opacity:1}72%{transform:translateY(1.5%) scale(1.025)}86%{transform:translateY(-.4%) scale(.995)}100%{transform:none;opacity:1}}
 @keyframes beamOn{0%{opacity:0}25%{opacity:1}40%{opacity:.2}60%,100%{opacity:1}}
 @keyframes beamPulse{from{transform:scale(1)}to{transform:scale(1.12);filter:brightness(.75)}}
 @keyframes skyPar{from{transform:translateY(-6%)}to{transform:translateY(0)}}
@@ -374,10 +376,10 @@ a.fact:hover .d{color:var(--signal-text)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes tagIn{from{opacity:0;transform:translateY(-70px) rotate(-9deg)}to{opacity:1;transform:rotate(-1.4deg)}}
 @keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(.5deg)}}
-@keyframes scan{from{left:0}to{left:calc(100% - 2px)}}
+@keyframes scan{to{transform:translateX(calc(100cqw - 2px))}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes mq{to{transform:translateX(-50%)}}
-@keyframes drift{to{background-position:56px 56px,56px 56px}}
+@keyframes drift{to{transform:translate(56px,56px)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,207,150,.55)}100%{box-shadow:0 0 0 12px rgba(95,207,150,0)}}
 @keyframes rv{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -505,16 +507,20 @@ a.fact:hover .d{color:var(--signal-text)}
 
       <div class="tagw" id="podbor">
         <svg class="stamp" lang="ru" viewBox="0 0 120 120" aria-hidden="true">
-          <defs><path id="stp-ru" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"></path></defs>
           <circle cx="60" cy="60" r="59" fill="#D12F17"></circle>
-          <g class="stamp-r"><text font-family="'Fira Sans',Arial,sans-serif" font-size="12.5" font-weight="600" letter-spacing="1.4" fill="#fff"><textPath href="#stp-ru" textLength="278">ОРИГИНАЛ · АНАЛОГ · ПОД ЗАКАЗ ·</textPath></text></g>
           <text x="60" y="71" text-anchor="middle" font-family="'Fira Sans Extra Condensed','Arial Narrow',sans-serif" font-size="34" font-weight="800" fill="#fff">VIN</text>
         </svg>
+        <svg class="stamp stamp-ring" lang="ru" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="stp-ru" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"></path></defs>
+          <text font-family="'Fira Sans',Arial,sans-serif" font-size="12.5" font-weight="600" letter-spacing="1.4" fill="#fff"><textPath href="#stp-ru" textLength="278">ОРИГИНАЛ · АНАЛОГ · ПОД ЗАКАЗ ·</textPath></text>
+        </svg>
         <svg class="stamp" lang="kk" viewBox="0 0 120 120" aria-hidden="true">
-          <defs><path id="stp-kk" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"></path></defs>
           <circle cx="60" cy="60" r="59" fill="#D12F17"></circle>
-          <g class="stamp-r"><text font-family="'Fira Sans',Arial,sans-serif" font-size="12.5" font-weight="600" letter-spacing="1.4" fill="#fff"><textPath href="#stp-kk" textLength="278">ТҮПНҰСҚА · АНАЛОГ · ТАПСЫРЫС ·</textPath></text></g>
           <text x="60" y="71" text-anchor="middle" font-family="'Fira Sans Extra Condensed','Arial Narrow',sans-serif" font-size="34" font-weight="800" fill="#fff">VIN</text>
+        </svg>
+        <svg class="stamp stamp-ring" lang="kk" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="stp-kk" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"></path></defs>
+          <text font-family="'Fira Sans',Arial,sans-serif" font-size="12.5" font-weight="600" letter-spacing="1.4" fill="#fff"><textPath href="#stp-kk" textLength="278">ТҮПНҰСҚА · АНАЛОГ · ТАПСЫРЫС ·</textPath></text>
         </svg>
 
         <div class="tag {{vinCls}}">
