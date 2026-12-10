@@ -4,6 +4,11 @@
   var PHONE = '77756107077';
   var S = { lang: 'ru', dark: true, brand: 'Toyota', model: '', vin: '', part: '', hot: -1 };
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var $ = function (sel) { return document.querySelector(sel); };
+  // Страница модели задаёт марку и модель заранее: <div class="page" data-brand="Toyota" data-model="Camry">
+  var preset = $('.page').dataset;
+  if (preset.brand) S.brand = preset.brand;
+  if (preset.model) S.model = preset.model;
 
   // Группы деталей: [название RU, название KK, описание RU, описание KK]
   var GROUPS = [
@@ -50,12 +55,12 @@
         n: pad(i + 1),
         name: L(g[0], g[1]),
         ex: L(g[2], g[3]),
-        href: wa(hello + L('Интересует группа: ', 'Мына топ керек: ') + L(g[0], g[1]) + L('. Авто: ', '. Көлік: ')),
+        href: wa(hello + L('Интересует группа: ', 'Мына топ керек: ') + L(g[0], g[1]) + L('. Авто: ', '. Көлік: ') + (S.model.trim() ? car : '')),
         cls: S.hot === i ? 'hot' : ''
       };
     });
     var hotCat = S.hot >= 0 ? cats[S.hot] : null;
-    function kindHref(name) { return wa(hello + L('Интересует ', 'Маған керегі: ') + name + L('. Авто: ', '. Көлік: ')); }
+    function kindHref(name) { return wa(hello + L('Интересует ', 'Маған керегі: ') + name + L('. Авто: ', '. Көлік: ') + (S.model.trim() ? car : '')); }
 
     var V = {
       themeCls: dark ? '' : 'light',
@@ -95,7 +100,9 @@
       lexusCls: S.brand === 'Lexus' ? 'on' : '',
       msg: msg,
       waHref: wa(msg),
-      waHello: wa(hello + L('Нужна деталь на Toyota / Lexus.', 'Toyota / Lexus көлігіне бөлшек керек.')),
+      waHello: wa(hello + (preset.model
+        ? L('Нужна деталь на ', 'Мына көлікке бөлшек керек: ') + preset.brand + ' ' + preset.model + '.'
+        : L('Нужна деталь на Toyota / Lexus.', 'Toyota / Lexus көлігіне бөлшек керек.'))),
       capNum: hotCat ? hotCat.n + ' / 07' : '01–07',
       capName: hotCat ? hotCat.name : L('Выберите узел на автомобиле', 'Көліктен торапты таңдаңыз'),
       xr: hotCat ? 'xr xr' + (S.hot + 1) : '',
@@ -168,8 +175,10 @@
 
   function wire() {
     var seg = document.querySelectorAll('.seg button');
-    seg[0].addEventListener('click', function () { set({ lang: 'ru' }); });
-    seg[1].addEventListener('click', function () { set({ lang: 'kk' }); });
+    if (seg.length) {
+      seg[0].addEventListener('click', function () { set({ lang: 'ru' }); });
+      seg[1].addEventListener('click', function () { set({ lang: 'kk' }); });
+    }
 
     // Смена темы: новая тема раскрывается кругом от кнопки, как свет фар
     document.querySelector('.ico').addEventListener('click', function (e) {
@@ -187,19 +196,20 @@
     });
 
     var brands = document.querySelectorAll('.bseg button');
-    brands[0].addEventListener('click', function () { set({ brand: 'Toyota' }); });
-    brands[1].addEventListener('click', function () { set({ brand: 'Lexus' }); });
-
-    document.getElementById('f-model').addEventListener('input', function (e) {
-      set({ model: e.target.value.slice(0, 60) });
-    });
-    document.getElementById('f-vin').addEventListener('input', function (e) {
-      set({ vin: e.target.value.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, '').slice(0, 17) });
-      flapTo(S.vin);
-    });
-    document.getElementById('f-part').addEventListener('input', function (e) {
-      set({ part: e.target.value.slice(0, 120) });
-    });
+    if (brands.length) {
+      brands[0].addEventListener('click', function () { set({ brand: 'Toyota' }); });
+      brands[1].addEventListener('click', function () { set({ brand: 'Lexus' }); });
+      $('#f-model').addEventListener('input', function (e) {
+        set({ model: e.target.value.slice(0, 60) });
+      });
+      $('#f-vin').addEventListener('input', function (e) {
+        set({ vin: e.target.value.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, '').slice(0, 17) });
+        flapTo(S.vin);
+      });
+      $('#f-part').addEventListener('input', function (e) {
+        set({ part: e.target.value.slice(0, 120) });
+      });
+    }
 
     // Точки на машине и строки каталога подсвечивают друг друга
     var hot = function (i) { return function () { set({ hot: i }); }; };
@@ -219,7 +229,8 @@
 
     // Фары включаются, когда сцена с машинами попадает на экран.
     // Где браузер умеет анимации по прокрутке, машины ведёт CSS, а здесь только снимаем скрытие.
-    var stage = document.querySelector('.stage');
+    var stage = $('.stage');
+    if (!stage) return;
     function light() {
       stage.classList.remove('off');
       stage.classList.add('play');
@@ -240,9 +251,10 @@
   }
 
   // VIN как табло: ячейка перелистывается, когда в ней меняется знак; вставленный VIN бежит по очереди
-  var flap = document.querySelector('.flap');
-  for (var i = 0; i < 17; i++) flap.appendChild(document.createElement('i'));
+  var flap = $('.flap');
+  if (flap) for (var i = 0; i < 17; i++) flap.appendChild(document.createElement('i'));
   function flapTo(v) {
+    if (!flap) return;
     var n = 0;
     Array.prototype.forEach.call(flap.children, function (c, i) {
       var ch = v[i] || '';
@@ -282,8 +294,8 @@
   }
 
   // Видео на первом экране запускаем только без «уменьшить движение», иначе остаётся постер
-  var vid = document.querySelector('.vband-v video');
-  if (!reduced.matches) {
+  var vid = $('.vband-v video');
+  if (vid && !reduced.matches) {
     var playing = vid.play();
     if (playing) playing.catch(function () {});
   }

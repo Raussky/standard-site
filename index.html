@@ -7,7 +7,7 @@
 <meta name="description" content="Запчасти для Toyota и Lexus в Актау: оригинал, аналоги и под заказ. Подбор по VIN в WhatsApp.">
 <link rel="canonical" href="https://stdparts.kz/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AutoPartsStore","name":"Standard","description":"Запчасти для Toyota и Lexus в Актау: оригинал, аналоги и под заказ. Подбор по VIN.","url":"https://stdparts.kz/","image":"https://stdparts.kz/assets/og.jpg","telephone":"+77756107077","address":{"@type":"PostalAddress","streetAddress":"21-й микрорайон, 2/1, рынок Алем-Т, 1 этаж","addressLocality":"Актау","addressRegion":"Мангистауская область","addressCountry":"KZ"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"18:00"},"areaServed":"Актау","brand":[{"@type":"Brand","name":"Toyota"},{"@type":"Brand","name":"Lexus"}],"sameAs":["https://instagram.com/standard.aktau","https://2gis.kz/aktau/firm/70000001050197102"]}
+{"@context":"https://schema.org","@type":"AutoPartsStore","name":"Standard","description":"Запчасти для Toyota и Lexus в Актау: оригинал, аналоги и под заказ. Подбор по VIN.","url":"https://stdparts.kz/","image":"https://stdparts.kz/assets/og.jpg","telephone":"+77756107077","geo":{"@type":"GeoCoordinates","latitude":43.644424,"longitude":51.178673},"hasMap":"https://2gis.kz/aktau/firm/70000001050197102","address":{"@type":"PostalAddress","streetAddress":"21-й микрорайон, 2/1, рынок Алем-Т, 1 этаж","addressLocality":"Актау","addressRegion":"Мангистауская область","addressCountry":"KZ"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"18:00"},"areaServed":"Актау","brand":[{"@type":"Brand","name":"Toyota"},{"@type":"Brand","name":"Lexus"}],"sameAs":["https://instagram.com/standard.aktau","https://2gis.kz/aktau/firm/70000001050197102"]}
 </script>
 <meta name="theme-color" content="#121518">
 <link rel="icon" type="image/png" href="assets/icon.png">
@@ -24,409 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@500;700&amp;family=Fira+Sans:wght@400;500;600&amp;family=Fira+Sans+Extra+Condensed:wght@600;800&amp;display=swap">
-<style>
-/* Направление: складская этикетка. Графит, белая бирка, одна сигнальная краска. */
-body{margin:0;background:#121518}
-a{color:inherit}
-.page{
-  --paper:#121518;--surface:#1A1E22;--ink:#ECEEEA;--muted:#A3ABB3;--line:#2C3238;
-  --signal:#D12F17;--signal-text:#FF6A55;--sea:#7FBBD6;--ok:#5FCF96;
-  --grid:rgba(236,238,234,.045);
-  --label:#F5F5F1;--label-ink:#15181C;--label-muted:#565D66;--label-line:#C9CCC5;--scene-fade:#121518;--stage-end:#121518;
-  background:var(--paper);color:var(--ink);color-scheme:dark;
-  font-family:'Fira Sans',system-ui,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.6;
-  overflow-x:clip;position:relative;
-}
-.page.light{
-  --paper:#F2F3F0;--surface:#FFFFFF;--ink:#15181C;--muted:#565D66;--line:#D5D8D2;
-  --signal-text:#C4281A;--sea:#1D5670;--ok:#1F7A4D;--grid:rgba(21,24,28,.06);--label:#FFFFFF;--scene-fade:rgba(18,21,24,0);--stage-end:#141414;
-  color-scheme:light;
-}
-.page *{box-sizing:border-box}
-.page sc-for,.page sc-if{display:contents}
-.page:not(.kk) [lang="kk"]{display:none!important}
-.page.kk [lang="ru"]{display:none!important}
-.page :focus-visible{outline:2px solid var(--signal-text);outline-offset:3px;border-radius:2px}
-.page p{margin:0}
-.d{font-family:'Fira Sans Extra Condensed','Arial Narrow',Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
-.m{font-family:'Fira Mono',ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-
-/* кнопки */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:6px;border:1px solid transparent;font:600 17px/1 'Fira Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.btn svg{flex:none;transition:transform .25s}
-.btn:hover .arr{transform:translateX(4px)}
-.btn-p{background:var(--signal);color:#fff}
-.btn-p:hover{background:#B32612}
-.btn-s{border-color:var(--ink);color:var(--ink);background:transparent}
-.btn-s:hover{background:var(--ink);color:var(--paper)}
-.lnk{color:var(--signal-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.lnk:hover{text-decoration-thickness:2px}
-
-/* шапка */
-.hd{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
-.hd-in{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;min-height:72px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-.logo{display:inline-flex;align-items:flex-end;gap:6px;font-size:36px;text-decoration:none;min-height:44px;padding-top:6px}
-.logo i{display:block;width:9px;height:9px;background:var(--signal);margin-bottom:6px}
-.nav{display:flex;gap:4px}
-.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:500;font-size:15px;color:var(--muted);transition:color .2s}
-.nav a:hover{color:var(--ink)}
-.tools{display:flex;align-items:center;gap:10px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.seg button{min-width:48px;min-height:42px;padding:0 10px;border:0;background:transparent;color:var(--muted);font:500 13px/1 'Fira Mono',ui-monospace,monospace;cursor:pointer}
-.seg button.on{background:var(--ink);color:var(--paper)}
-.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
-.ico:hover{border-color:var(--ink)}
-.hd-tel{font-size:15px;text-decoration:none;white-space:nowrap;padding:0 6px;min-height:44px;display:inline-flex;align-items:center}
-.hd-tel:hover{color:var(--signal-text)}
-.hd-wa{min-height:44px;padding:0 16px;font-size:15px}
-
-/* видео на первом экране: едущая Camry, заголовок в небе над ней */
-.vband{position:relative;overflow:hidden;height:clamp(440px,50vw,760px);background:#121518;color:#ECEEEA;
-  --ink:#ECEEEA;--paper:#121518;--muted:#C9CED3;--line:#3A4047;--signal-text:#FF6A55;--ok:#5FCF96}
-.vband{view-timeline:--vb block}
-.vband-v{position:absolute;inset:0;display:block;overflow:hidden}
-.vband-v video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.vband::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(18,21,24,.8) 0%,rgba(18,21,24,.28) 34%,rgba(18,21,24,0) 55%,rgba(18,21,24,0) 72%,rgba(18,21,24,.94) 100%)}
-.vband-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding-top:clamp(20px,2.6vw,36px);padding-bottom:clamp(20px,2.6vw,36px)}
-.vband-top{display:flex;flex-direction:column;gap:14px}
-.vband .h1{display:flex;flex-wrap:wrap;column-gap:.22em;max-width:1100px;font-size:clamp(46px,6.6vw,96px)}
-.page.kk .vband .h1{font-size:clamp(38px,5.3vw,76px)}
-.vband .out{color:transparent;-webkit-text-stroke:2px #ECEEEA;paint-order:normal}
-/* блик фар: светлая полоса проходит внутри контурных букв */
-.vband .ln-i.out{background:linear-gradient(100deg,transparent 42%,rgba(255,236,206,.95) 50%,transparent 58%) 100% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation-name:lineUp,glint;animation-duration:.95s,7s;animation-timing-function:cubic-bezier(.2,.8,.2,1),ease-in-out;animation-iteration-count:1,infinite;animation-fill-mode:both}
-@keyframes glint{0%,50%{background-position:100% 0}80%,100%{background-position:0 0}}
-.vband .cta{animation-delay:.5s}
-/* камера: при прокрутке машина приближается, текст уходит быстрее */
-@keyframes camZoom{to{transform:translateY(5%) scale(1.12)}}
-@keyframes camText{to{transform:translateY(-80px);opacity:0}}
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
-  .vband-v video{animation:camZoom linear both;animation-timeline:--vb;animation-range:exit 0% exit 100%}
-  .vband-top{animation:camText linear both;animation-timeline:--vb;animation-range:exit 0% exit 60%}
-}}
-@media (max-width:760px){
-  .vband{height:auto;display:flex;flex-direction:column}
-  .vband::after{display:none}
-  .vband-in{order:1;height:auto;gap:18px}
-  .vband-v{position:relative;order:2;aspect-ratio:16 / 9}
-  .vband .out{-webkit-text-stroke-width:1.5px}
-}
-
-/* блок с заявкой */
-.hero{position:relative;padding:clamp(36px,4.4vw,64px) 0 clamp(32px,3.4vw,48px)}
-.hero-bg{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
-.hero-bg::before{content:"";position:absolute;inset:-56px 0 0 -56px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px;animation:drift 40s linear infinite}
-.hero-in{position:relative;display:flex;flex-wrap:wrap;gap:56px clamp(32px,6vw,88px);align-items:flex-start}
-.hero-l{flex:1.5 1 480px;min-width:0;display:flex;flex-direction:column;gap:32px;align-self:center}
-.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
-.dot.open{background:var(--ok);animation:pulse 2.2s ease-out infinite}
-.status b{font-weight:500;color:var(--ink)}
-.h1{margin:0;font-size:clamp(56px,8.4vw,122px)}
-.page.kk .h1{font-size:clamp(42px,6.4vw,92px)}
-.ln{display:block;overflow:hidden;padding:.06em 0 .1em;margin-bottom:-.1em}
-.ln-i{display:block;text-wrap:balance;animation:lineUp .95s cubic-bezier(.2,.8,.2,1) both}
-.ln:nth-child(2) .ln-i{animation-delay:.12s}
-.ln:nth-child(3) .ln-i{animation-delay:.24s}
-.out{color:var(--paper);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
-.sq{display:inline-block;width:.16em;height:.16em;background:var(--signal);margin-left:.08em}
-.lead{font-size:clamp(21px,2.3vw,32px);line-height:1.35;max-width:24em;color:var(--muted);animation:fadeUp .8s .45s both}
-.lead b{color:var(--ink);font-weight:500}
-.cta{display:flex;flex-wrap:wrap;gap:12px;animation:fadeUp .8s .55s both}
-.facts{display:flex;flex-wrap:wrap;gap:20px 40px;padding-top:28px;border-top:1px solid var(--line);animation:fadeUp .8s .65s both}
-.fact{display:flex;flex-direction:column;gap:6px;text-decoration:none;min-height:44px}
-.fact .d{font-size:44px}
-.fact > :not(.d){font-size:14px;color:var(--muted)}
-a.fact:hover .d{color:var(--signal-text)}
-
-/* бирка-заявка */
-.tagw{flex:1 1 360px;max-width:460px;min-width:0;position:relative;padding-top:44px}
-.tagw::before{content:"";position:absolute;left:50%;top:-140px;width:1px;height:204px;background:var(--line)}
-.tag{position:relative;background:var(--label);color:var(--label-ink);border:1px solid var(--label-line);border-radius:10px;padding:44px 28px 24px;display:flex;flex-direction:column;gap:18px;transform-origin:50% 20px;transform:rotate(-1.4deg);animation:tagIn 1s .2s cubic-bezier(.2,.9,.25,1.15) both,sway 7s 1.4s ease-in-out infinite alternate;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
-.tag:hover,.tag:focus-within{animation-play-state:running,paused}
-.hole{position:absolute;left:50%;top:12px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--paper);border:1px solid var(--label-line)}
-.tag-h{display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.06em;color:var(--label-muted);padding-right:20px}
-.tag-t{margin:0;font-size:42px}
-.fld{display:flex;flex-direction:column;gap:6px}
-.fld label,.fld .lab{font:500 12px/1.3 'Fira Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--label-muted)}
-.fld input{width:100%;height:48px;border:0;border-bottom:1px solid var(--label-ink);border-radius:0;background:transparent;color:var(--label-ink);font:500 18px/1 'Fira Sans',system-ui,sans-serif;padding:0 2px}
-.fld input::placeholder{color:#6B7178}
-.fld input:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
-.fld input.vin{font-family:'Fira Mono',ui-monospace,monospace;letter-spacing:.08em}
-.hint{font-size:13px;color:var(--label-muted);display:flex;justify-content:space-between;gap:12px}
-.hint.ok{color:#1F7A4D}
-.bseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.bseg button{min-height:46px;border:1px solid var(--label-ink);border-radius:6px;background:transparent;color:var(--label-ink);font:800 24px/1 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;transition:background .2s,color .2s}
-.bseg button.on{background:var(--label-ink);color:var(--label)}
-.msg{border:1px dashed var(--label-line);border-radius:6px;padding:12px 14px;font-size:13px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;color:var(--label-ink)}
-.tag .btn{width:100%}
-.note{font-size:13px;line-height:1.45;color:var(--label-muted)}
-.bar{height:40px;position:relative;overflow:hidden;container-type:inline-size;background:repeating-linear-gradient(90deg,var(--label-ink) 0 2px,transparent 2px 5px,var(--label-ink) 5px 6px,transparent 6px 9px,var(--label-ink) 9px 13px,transparent 13px 15px,var(--label-ink) 15px 16px,transparent 16px 21px,var(--label-ink) 21px 23px,transparent 23px 27px)}
-.bar::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--signal);box-shadow:0 0 12px 2px rgba(209,47,23,.55);animation:scan 3.4s ease-in-out infinite alternate}
-.stamp{position:absolute;right:-40px;top:-22px;width:124px;height:124px;z-index:2;animation:fadeUp .8s .9s both}
-.stamp-ring{animation:fadeUp .8s .9s both,spinR 26s linear infinite}
-@keyframes spinR{to{rotate:360deg}}
-/* VIN как табло: каждая ячейка перелистывается при вводе; на 17-м знаке штамп и зелёный штрихкод */
-.vinf{position:relative}
-.flap{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:2px;perspective:300px}
-.flap i{position:relative;height:26px;display:flex;align-items:center;justify-content:center;border-radius:2px;background:var(--label-ink);color:var(--label);font:700 13px/1 'Fira Mono',ui-monospace,monospace;font-style:normal}
-.flap i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--label);opacity:.3}
-.flap i:empty{background:transparent;box-shadow:inset 0 0 0 1px var(--label-line)}
-.flap i:empty::after{display:none}
-.okst{position:absolute;right:-4px;top:-10px;padding:4px 10px 2px;border:3px solid var(--signal);border-radius:4px;color:var(--signal);font-size:26px;opacity:0;transform:rotate(-9deg);mix-blend-mode:multiply;pointer-events:none}
-.tag.ok .okst{animation:slam .5s cubic-bezier(.3,1.5,.5,1) both}
-.tag.ok .bar{animation:okFlash .9s ease-out}
-.tag.ok .bar::after{background:#1F7A4D;box-shadow:0 0 12px 2px rgba(31,122,77,.6)}
-@keyframes slam{from{opacity:0;transform:scale(2.4) rotate(-20deg)}to{opacity:.92;transform:rotate(-9deg)}}
-@keyframes okFlash{30%{background-color:rgba(95,207,150,.5)}}
-.cnt{font-variant-numeric:tabular-nums}
-/* смена темы: новая тема раскрывается кругом от кнопки (круг рисует app.js) */
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-
-/* сцена: три машины въезжают по одной, тормозят и включают фары */
-.stage{position:relative;overflow:hidden;aspect-ratio:2.25;background:#101214;view-timeline:--stage block;
-  --lx-l:3%;--lx-w:37%;--lx-b:17%;--lc-l:66%;--lc-w:31%;--lc-b:17%;--cm-l:38%;--cm-w:30%;--cm-b:6%;--hz:57%}
-.stage-sky{position:absolute;left:0;right:0;top:0;height:var(--hz);overflow:hidden}
-.stage-sky img{display:block;width:100%;height:112%;object-fit:cover;object-position:50% 100%}
-.stage-sky::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--scene-fade) 0%,rgba(18,21,24,0) 55%)}
-.stage-ground{position:absolute;left:0;right:0;top:calc(var(--hz) - 1px);bottom:0;background:linear-gradient(#3b2e28 0%,#211b18 22%,#141414 60%,var(--stage-end) 100%)}
-.car3{position:absolute;z-index:2}
-/* общая закатная цветокоррекция, чтобы три вырезанные машины выглядели одной съёмкой */
-.car3 img{position:relative;display:block;width:100%;height:auto;filter:sepia(.22) saturate(.8) brightness(.86) contrast(1.08)}
-.car3::before{content:"";position:absolute;left:2%;right:2%;bottom:-5%;height:22%;background:radial-gradient(50% 30% at 50% 62%,rgba(0,0,0,.9) 0,rgba(0,0,0,0) 100%),radial-gradient(ellipse at center,rgba(0,0,0,.8) 0,rgba(0,0,0,0) 68%)}
-.car3.lx{left:var(--lx-l);width:var(--lx-w);bottom:var(--lx-b)}
-.car3.lc{left:var(--lc-l);width:var(--lc-w);bottom:var(--lc-b)}
-.car3.cm{left:var(--cm-l);width:var(--cm-w);bottom:var(--cm-b);z-index:3;transform-origin:50% 100%}
-.beam3{position:absolute;width:34%;aspect-ratio:1;margin:-17% 0 0 -17%;border-radius:50%;background:radial-gradient(circle,rgba(255,246,226,.9) 0,rgba(255,240,208,.34) 20%,rgba(255,240,208,0) 62%);mix-blend-mode:screen;pointer-events:none}
-.beam3.sm{width:13%;margin:-6.5% 0 0 -6.5%;opacity:.8}
-.stage.off .car3{opacity:0}
-.stage.off .beam3{opacity:0}
-.stage.play .car3.lx{animation:inL 1.5s cubic-bezier(.16,.8,.25,1) both}
-.stage.play .car3.lc{animation:inR 1.5s .35s cubic-bezier(.16,.8,.25,1) both}
-.stage.play .car3.cm{animation:inC 1.6s .8s cubic-bezier(.16,.8,.25,1) both}
-.stage.play .beam3{animation:beamOn 1.3s 2.4s both,beamPulse 4s 3.7s ease-in-out infinite alternate}
-.stage-cap{position:absolute;left:0;right:0;bottom:0;z-index:4;padding-bottom:22px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#ECEEEA}
-@keyframes inL{0%{transform:translateX(-140%);opacity:0}8%{opacity:1}70%{transform:translateX(2.5%) rotate(.8deg)}85%{transform:translateX(-.6%) rotate(-.25deg)}100%{transform:none;opacity:1}}
-@keyframes inR{0%{transform:translateX(160%);opacity:0}8%{opacity:1}70%{transform:translateX(-2.5%) rotate(-.8deg)}85%{transform:translateX(.6%) rotate(.25deg)}100%{transform:none;opacity:1}}
-@keyframes inC{0%{transform:translateY(-38%) scale(.4);opacity:0}14%{opacity:1}72%{transform:translateY(1.5%) scale(1.025)}86%{transform:translateY(-.4%) scale(.995)}100%{transform:none;opacity:1}}
-@keyframes beamOn{0%{opacity:0}25%{opacity:1}40%{opacity:.2}60%,100%{opacity:1}}
-@keyframes beamPulse{from{transform:scale(1)}to{transform:scale(1.12);filter:brightness(.75)}}
-@keyframes skyPar{from{transform:translateY(-6%)}to{transform:translateY(0)}}
-/* машины въезжают по мере прокрутки; без поддержки остаётся запуск по таймеру из app.js */
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
-  .stage-sky img{animation:skyPar linear both;animation-timeline:--stage;animation-range:cover 0% cover 100%}
-  .stage .car3.lx{animation:inL linear both;animation-timeline:--stage;animation-range:entry 0% cover 38%}
-  .stage .car3.lc{animation:inR linear both;animation-timeline:--stage;animation-range:entry 20% cover 42%}
-  .stage .car3.cm{animation:inC linear both;animation-timeline:--stage;animation-range:entry 40% cover 47%}
-  .stage .beam3{animation:beamOn linear both,beamPulse 4s ease-in-out infinite alternate;animation-timeline:--stage,auto;animation-range:cover 48% cover 55%,normal}
-}}
-@media (max-width:760px){.stage{aspect-ratio:1 / 1.02;--lx-l:-7%;--lx-w:62%;--lx-b:52%;--lc-l:47%;--lc-w:55%;--lc-b:52%;--cm-l:13%;--cm-w:74%;--cm-b:19%;--hz:38%}.stage-cap{padding-bottom:14px;font-size:12px}}
-
-/* бегущая строка */
-.mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0}
-.mq-t{display:flex;width:max-content;animation:mq 48s linear infinite}
-.mq:hover .mq-t{animation-play-state:paused}
-.mq-i{display:inline-flex;align-items:center;gap:36px;padding-left:36px;font-size:clamp(34px,4.6vw,60px);white-space:nowrap}
-.mq-i::after{content:"";width:10px;height:10px;background:var(--signal);flex:none}
-
-/* секции */
-.sec{padding:clamp(72px,9vw,128px) 0}
-.sec.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 48px;margin-bottom:clamp(32px,4vw,56px)}
-.h2{margin:0;font-size:clamp(52px,7.4vw,108px);text-wrap:balance}
-.sh p{max-width:26em;color:var(--muted)}
-.kick{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sea);margin-bottom:14px;display:block}
-
-/* группы деталей */
-.rows{border-top:1px solid var(--line)}
-.row{position:relative;display:grid;grid-template-columns:72px minmax(0,1.1fr) minmax(0,1fr) 48px;align-items:center;gap:8px 24px;min-height:100px;padding:18px 8px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .3s}
-.row::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--signal-text);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.row:hover::after,.row:focus-visible::after{transform:scaleX(1)}
-.row-n{font-size:14px;color:var(--muted)}
-.row-t{font-size:clamp(34px,4.2vw,56px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.row:hover .row-t{transform:translateX(14px)}
-.row-x{color:var(--muted);font-size:16px;line-height:1.45}
-.row-a{display:flex;justify-content:flex-end;color:var(--muted);transition:transform .3s,color .3s}
-.row:hover .row-a{transform:translate(4px,-4px);color:var(--signal-text)}
-
-.row.hot::after{transform:scaleX(1)}
-.row.hot .row-t{transform:translateX(14px)}
-.row.hot .row-a{transform:translate(4px,-4px);color:var(--signal-text)}
-
-/* автомобиль с узлами */
-.car{margin:0 0 clamp(28px,4vw,48px)}
-.car-cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;min-height:56px;margin-bottom:8px}
-.car-cap .m{font-size:14px;color:var(--signal-text)}
-.car-cap .d{font-size:clamp(30px,3.6vw,48px)}
-.car-box{position:relative}
-.road{position:absolute;left:0;right:0;top:88.4%;height:2px;background:repeating-linear-gradient(90deg,var(--muted) 0 44px,transparent 44px 80px);animation:road .5s linear infinite}
-.car-st{position:relative;aspect-ratio:900 / 320;width:100%}
-.car-st svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:var(--ink)}
-.f-paper{fill:var(--paper)}
-.f-surf{fill:var(--surface)}
-.f-sig{fill:var(--signal-text)}
-.f-red{fill:var(--signal)}
-.car-b{animation:bob .9s ease-in-out infinite alternate}
-.wh{transform-box:fill-box;transform-origin:center;animation:spin 1.4s linear infinite}
-.spd path{stroke:var(--signal-text);animation:spd 1.1s linear infinite}
-.spd path:nth-child(2){animation-delay:.35s}
-.spd path:nth-child(3){animation-delay:.7s}
-.beam{opacity:.18;animation:beam 3.6s ease-in-out infinite}
-.hs{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:50%}
-.hs b{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;background:var(--signal);color:#fff;font-size:12px;font-weight:700;line-height:28px;text-align:center;transition:transform .25s}
-.hs::before{content:"";position:absolute;width:28px;height:28px;border-radius:50%;border:2px solid var(--signal-text);animation:hsP 2.4s ease-out infinite}
-.hs:nth-of-type(2)::before{animation-delay:.3s}
-.hs:nth-of-type(3)::before{animation-delay:.6s}
-.hs:nth-of-type(4)::before{animation-delay:.9s}
-.hs:nth-of-type(5)::before{animation-delay:1.2s}
-.hs:nth-of-type(6)::before{animation-delay:1.5s}
-.hs:nth-of-type(7)::before{animation-delay:1.8s}
-.hs:hover b,.hs.hot b{transform:scale(1.35)}
-/* рентген: кузов гаснет, выбранный узел прорисовывается линией */
-.car-b,.wh{transition:opacity .4s}
-.xr .car-b{opacity:.2}
-.xr .wh{opacity:.3}
-.pt{fill:none;stroke:var(--signal-text);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1),opacity .2s}
-.xr1 .pt1,.xr2 .pt2,.xr3 .pt3,.xr4 .pt4,.xr5 .pt5,.xr6 .pt6,.xr7 .pt7{stroke-dashoffset:0;opacity:1}
-@keyframes road{to{background-position:-80px 0}}
-@keyframes bob{to{transform:translateY(-2px)}}
-@keyframes spd{0%{opacity:0;transform:translateX(30px)}40%{opacity:1}100%{opacity:0;transform:translateX(-30px)}}
-@keyframes beam{0%,100%{opacity:.14}50%{opacity:.26}}
-@keyframes hsP{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.6);opacity:0}}
-@keyframes carIn{from{transform:translateX(-36%)}to{transform:none}}
-@media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    .car-st{animation:carIn linear both;animation-timeline:view();animation-range:entry 0% cover 36%}
-  }
-}
-@media (max-width:760px){
-  .hs{width:36px;height:36px;margin:-18px 0 0 -18px}
-  .hs b,.hs::before{width:22px;height:22px}
-  .hs b{line-height:22px;font-size:11px}
-}
-
-/* оригинал / аналог / под заказ: три карточки рядом, чтобы сравнить сразу */
-.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
-.panel{min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:18px}
-.panel .num{font-size:13px;letter-spacing:.06em;color:var(--muted);display:flex;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
-.panel .num b{font-weight:500;color:var(--signal-text)}
-.panel h3{margin:0;font-size:clamp(36px,3.6vw,52px)}
-.panel p{font-size:17px}
-.panel .lnk{margin-top:auto}
-
-/* разбираемся в деталях: тормоз разлетается на части при прокрутке */
-.xpl-fig{position:relative;margin:0;view-timeline:--xpl block}
-.xpl-fig::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse 70% 75% at 50% 50%,#000 55%,transparent);mask-image:radial-gradient(ellipse 70% 75% at 50% 50%,#000 55%,transparent)}
-.xpl-fig svg{position:relative;display:block;width:100%;height:auto;color:var(--ink);overflow:visible}
-.xpl-fig .ax{stroke:var(--muted);stroke-width:1;stroke-dasharray:14 6 3 6}
-.xp{transform:translate(var(--dx,0),var(--dy,0))}
-.xb{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--signal);color:#fff;font-size:12px;font-weight:700;line-height:30px;text-align:center}
-.xpl-l{list-style:none;margin:clamp(20px,3vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 24px;border-top:1px solid var(--line)}
-.xpl-l li{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
-.xpl-l .m{font-size:13px;color:var(--signal-text)}
-@keyframes xpl{from{transform:none}}
-@keyframes xbIn{from{opacity:0;transform:scale(.3)}}
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
-  .xp{animation:xpl cubic-bezier(.6,0,.2,1) both;animation-timeline:--xpl;animation-range:cover 22% cover 46%}
-  .xp.x-pad1{animation-range:cover 25% cover 48%}
-  .xp.x-pad2{animation-range:cover 24% cover 47%}
-  .xp.x-brk,.xp.x-pin{animation-range:cover 27% cover 50%}
-  .xb{animation:xbIn cubic-bezier(.3,1.5,.5,1) both;animation-timeline:--xpl;animation-range:cover 47% cover 53%}
-}}
-@media (max-width:760px){.xb{width:24px;height:24px;margin:-12px 0 0 -12px;line-height:24px;font-size:11px}}
-
-/* шаги */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:40px 32px;position:relative;padding-top:32px}
-.steps-line{position:absolute;left:0;right:0;top:0;height:2px;background:var(--line)}
-.steps-line i{display:block;height:100%;background:var(--signal-text);transform-origin:left}
-/* машинка едет по линии вместе с её прорисовкой, цифры шагов заливаются, когда она их проезжает */
-.steps-line{view-timeline:--sl block}
-.steps-car{position:absolute;inset:0;pointer-events:none}
-.steps-car svg{position:absolute;right:-2px;bottom:2px;width:48px;height:20px;color:var(--signal-text)}
-@keyframes drive{from{transform:translateX(-100%)}}
-@keyframes nFill{to{color:var(--signal-text)}}
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
-  .steps-car{animation:drive linear both;animation-timeline:--sl;animation-range:entry 20% cover 45%}
-  .step .n{animation:nFill linear both;animation-timeline:view();animation-range:cover 1% cover 6%}
-  .step:nth-child(3) .n{animation-range:cover 12% cover 17%}
-  .step:nth-child(4) .n{animation-range:cover 27% cover 32%}
-}}
-.step{display:flex;flex-direction:column;gap:14px}
-.step .n{font-size:96px;color:var(--paper);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
-.step h3{margin:0;font-size:38px}
-.step p{color:var(--muted);max-width:26em}
-
-/* оценка */
-.rate{display:flex;flex-wrap:wrap;align-items:center;gap:32px clamp(32px,7vw,112px)}
-.rate-n{font-size:clamp(160px,24vw,340px);line-height:.8;flex:0 1 auto}
-.rate-r{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:22px}
-.rate-r p{font-size:19px;max-width:30em}
-.meter{height:10px;background:var(--line);border-radius:2px;overflow:hidden;max-width:420px}
-.meter i{display:block;width:98%;height:100%;background:var(--signal-text);transform-origin:left}
-
-/* контакты */
-.addr{font-size:clamp(44px,6.6vw,96px);margin:0 0 40px;text-wrap:balance}
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:0;border-top:1px solid var(--line)}
-.cell{padding:24px 24px 28px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
-.cell .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.cell .v{font-size:19px;font-weight:500;line-height:1.4}
-.cell a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
-.cell a:hover{color:var(--signal-text)}
-/* статичная карта 2ГИС: обычная картинка, работает в любом браузере, нажатие открывает фирму в 2ГИС */
-.map{position:relative;display:block;margin-top:40px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#F3EFE3}
-.map img{display:block;width:100%;height:auto}
-.map-go{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:10px 14px;border-radius:6px;background:var(--signal);color:#fff;font:600 15px/1.2 'Fira Sans',system-ui,sans-serif;white-space:nowrap;transition:background .2s}
-.map:hover .map-go{background:#B32612}
-.ft{border-top:1px solid var(--line);padding:32px 0 40px;font-size:14px;color:var(--muted)}
-.ft-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
-
-/* движение */
-@keyframes lineUp{from{transform:translateY(112%)}to{transform:none}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes tagIn{from{opacity:0;transform:translateY(-70px) rotate(-9deg)}to{opacity:1;transform:rotate(-1.4deg)}}
-@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(.5deg)}}
-@keyframes scan{to{transform:translateX(calc(100cqw - 2px))}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes mq{to{transform:translateX(-50%)}}
-@keyframes drift{to{transform:translate(56px,56px)}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,207,150,.55)}100%{box-shadow:0 0 0 12px rgba(95,207,150,0)}}
-@keyframes rv{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
-    .draw{animation:draw linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
-  }
-}
-@media (prefers-reduced-motion:reduce){
-  .page *,.page *::before,.page *::after{animation:none!important;transition:none!important}
-  .mq{overflow-x:auto}
-}
-
-/* узкие экраны */
-@media (max-width:1180px){.stamp{right:-8px;top:-30px;width:104px;height:104px}}
-@media (max-width:980px){.nav{display:none}}
-@media (max-width:760px){
-  .hd-tel{display:none}
-  .tagw{max-width:none}
-  .row{grid-template-columns:44px minmax(0,1fr) 32px;min-height:88px}
-  .row-x{grid-column:2 / 3;grid-row:2}
-  .row-a{grid-column:3;grid-row:1}
-  .cell{padding-right:0}
-}
-/* телефон: шапка в один ряд, чтобы липкая полоса не съедала экран */
-@media (max-width:560px){
-  .hd-in{flex-wrap:nowrap;min-height:60px;gap:12px;padding-top:8px;padding-bottom:8px}
-  .logo{font-size:clamp(24px,7.4vw,32px)}
-  .tools{gap:6px}
-  .seg button{min-width:44px;padding:0}
-  .hd-wa span{display:none}.hd-wa{padding:0;width:44px}
-}
-@media (max-width:350px){.ico{display:none}}
-@media (max-width:460px){.out{-webkit-text-stroke-width:3px}}
-
-.sx{display:contents}
-</style>
+<link rel="stylesheet" href="/assets/site.css?v=1">
 </head>
 <body>
 <div id="top" class="page {{themeCls}} {{langCls}}">
@@ -436,6 +34,7 @@ a.fact:hover .d{color:var(--signal-text)}
       <a href="#top" class="logo d" aria-label="Standard">Standard<i aria-hidden="true"></i></a>
       <nav class="nav" aria-label="{{a11y.nav}}">
         <a href="#zapchasti"><span lang="ru">Запчасти</span><span lang="kk">Бөлшектер</span></a>
+        <a href="#modeli"><span lang="ru">Модели</span><span lang="kk">Модельдер</span></a>
         <a href="#kak-zakazat"><span lang="ru">Как заказать</span><span lang="kk">Тапсырыс беру</span></a>
         <a href="#otzyvy"><span lang="ru">Оценка</span><span lang="kk">Баға</span></a>
         <a href="#kontakty"><span lang="ru">Контакты</span><span lang="kk">Байланыс</span></a>
@@ -472,10 +71,11 @@ a.fact:hover .d{color:var(--signal-text)}
     <div class="wrap vband-in">
       <div class="vband-top">
         <p class="status m"><span class="dot {{openCls}}" aria-hidden="true"></span><b>{{statusText}}</b><span lang="ru">Актау, 21 мкр, Алем-Т</span><span lang="kk">Ақтау, 21 ш/а, Алем-Т</span></p>
-        <h1 class="h1 d">
+        <h1 class="vk"><span lang="ru">Автозапчасти Toyota и Lexus в Актау</span><span lang="kk">Ақтаудағы Toyota және Lexus автобөлшектері</span></h1>
+        <p class="h1 d">
           <span class="ln"><span class="ln-i" lang="ru">Мы любим и знаем</span><span class="ln-i out" lang="kk">Toyota мен Lexus-ты</span></span>
           <span class="ln"><span class="ln-i out" lang="ru">Toyota и Lexus<span class="sq" aria-hidden="true"></span></span><span class="ln-i" lang="kk">жақсы көреміз әрі білеміз<span class="sq" aria-hidden="true"></span></span></span>
-        </h1>
+        </p>
         <p class="lead" lang="ru">Специализируемся на запчастях. Разбираемся в деталях. Помогаем найти правильное решение.</p>
         <p class="lead" lang="kk">Қосалқы бөлшектерге маманданамыз. Әр бөлшекті жетік білеміз. Дұрыс шешім табуға көмектесеміз.</p>
       </div>
@@ -666,6 +266,30 @@ a.fact:hover .d{color:var(--signal-text)}
           <a class="row rv {{cat5.cls}}" href="{{cat5.href}}" target="_blank" rel="noopener"><span class="row-n m">05</span><span class="row-t d">{{cat5.name}}</span><span class="row-x">{{cat5.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
           <a class="row rv {{cat6.cls}}" href="{{cat6.href}}" target="_blank" rel="noopener"><span class="row-n m">06</span><span class="row-t d">{{cat6.name}}</span><span class="row-x">{{cat6.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
           <a class="row rv {{cat7.cls}}" href="{{cat7.href}}" target="_blank" rel="noopener"><span class="row-n m">07</span><span class="row-t d">{{cat7.name}}</span><span class="row-x">{{cat7.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="modeli">
+    <div class="wrap">
+      <div class="sh rv">
+        <h2 class="h2 d"><span lang="ru">Запчасти по моделям</span><span lang="kk">Модельдер бойынша бөлшектер</span></h2>
+        <p lang="ru">Поколения, моторы и частые вопросы по каждой модели. Не нашли свою — пришлите VIN, подберём и на неё.</p>
+        <p lang="kk">Әр модельдің буындары, қозғалтқыштары және жиі қойылатын сұрақтар. Өз моделіңізді таппасаңыз, VIN жіберіңіз, оған да таңдаймыз.</p>
+      </div>
+      <div class="mlist">
+        <!-- models:start -->
+        <a class="mcard" href="/zapchasti-toyota-camry/"><span class="mcard-n d">Camry</span><span class="mcard-g">Camry 40, 50, 55, 70, 75</span></a>
+        <a class="mcard" href="/zapchasti-toyota-land-cruiser/"><span class="mcard-n d">Land Cruiser</span><span class="mcard-g">Land Cruiser 100, 200, 300</span></a>
+        <a class="mcard" href="/zapchasti-toyota-land-cruiser-prado/"><span class="mcard-n d">Prado</span><span class="mcard-g">Prado 120, 150, 250</span></a>
+        <a class="mcard" href="/zapchasti-toyota-rav4/"><span class="mcard-n d">RAV4</span><span class="mcard-g">RAV4 30, 40, 50</span></a>
+        <a class="mcard" href="/zapchasti-toyota-corolla/"><span class="mcard-n d">Corolla</span><span class="mcard-g">Corolla 150, 180, 210</span></a>
+        <a class="mcard" href="/zapchasti-toyota-hilux/"><span class="mcard-n d">Hilux</span><span class="mcard-g">Hilux с 2004 года</span></a>
+        <a class="mcard" href="/zapchasti-toyota-highlander/"><span class="mcard-n d">Highlander</span><span class="mcard-g">Highlander XU20, XU40, XU50, XU70</span></a>
+        <a class="mcard" href="/zapchasti-lexus-lx/"><span class="mcard-n d">Lexus LX</span><span class="mcard-g">LX 470, 570, 600</span></a>
+        <a class="mcard" href="/zapchasti-lexus-gx/"><span class="mcard-n d">Lexus GX</span><span class="mcard-g">GX 470, 460, 550</span></a>
+        <a class="mcard" href="/zapchasti-lexus-rx/"><span class="mcard-n d">Lexus RX</span><span class="mcard-g">RX 300, 330, 350, 270, 200t</span></a>
+        <!-- models:end -->
       </div>
     </div>
   </section>
