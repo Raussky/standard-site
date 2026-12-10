@@ -9,6 +9,9 @@ RewriteRule ^ /%1 [L,R=301]
 
 ErrorDocument 404 /404.html
 
+# Исходники генератора лежат в репозитории, но наружу их не отдаём
+RedirectMatch 404 ^/tools/
+
 # CSS и JS подключены с ?v=N, поэтому их можно кешировать надолго
 <IfModule mod_expires.c>
   ExpiresActive On
