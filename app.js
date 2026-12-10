@@ -296,8 +296,9 @@
   // Видео на первом экране запускаем только без «уменьшить движение», иначе остаётся постер
   var vid = $('.vband-v video');
   if (vid && !reduced.matches) {
-    var playing = vid.play();
-    if (playing) playing.catch(function () {});
+    // видео (1.5 МБ) качаем только после загрузки страницы, до этого виден постер
+    var start = function () { var p = vid.play(); if (p) p.catch(function () {}); };
+    if (document.readyState === 'complete') start(); else addEventListener('load', start);
   }
 
   collect(document.body);

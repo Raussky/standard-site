@@ -23,10 +23,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@500;700&amp;family=Fira+Sans:wght@400;500;600&amp;family=Fira+Sans+Extra+Condensed:wght@600;800&amp;display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="preload" href="/assets/fonts/fira-sans-extra-condensed-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fira-sans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=5">
 </head>
 <body>
 <div id="top" class="page {{themeCls}} {{langCls}}">
@@ -66,7 +65,7 @@
   <section class="vband">
     <div class="vband-v">
       <!-- без autoplay: app.js запускает видео, только если не включено «уменьшить движение» -->
-      <video muted loop playsinline preload="auto" poster="assets/camry-poster.jpg?v=3" role="img" aria-label="{{a11y.scene}}">
+      <video muted loop playsinline preload="none" poster="assets/camry-poster.jpg?v=3" role="img" aria-label="{{a11y.scene}}">
         <source src="assets/camry-drive.mp4?v=3" type="video/mp4">
       </video>
     </div>
@@ -489,6 +488,6 @@
   </footer>
 
 </div>
-<script src="/app.js?v=4"></script>
+<script src="/app.js?v=5"></script>
 </body>
 </html>

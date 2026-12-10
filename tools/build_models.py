@@ -421,10 +421,9 @@ def page(m):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@500;700&amp;family=Fira+Sans:wght@400;500;600&amp;family=Fira+Sans+Extra+Condensed:wght@600;800&amp;display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="preload" href="/assets/fonts/fira-sans-extra-condensed-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fira-sans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=5">
 </head>
 <body>
 <!-- Сгенерировано tools/build_models.py. Правки вносите в скрипт. -->
@@ -583,7 +582,7 @@ def page(m):
   </footer>
 
 </div>
-<script src="/app.js?v=4"></script>
+<script src="/app.js?v=5"></script>
 </body>
 </html>
 '''
