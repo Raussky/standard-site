@@ -583,7 +583,7 @@ def page(m):
   </footer>
 
 </div>
-<script src="/app.js?v=2"></script>
+<script src="/app.js?v=4"></script>
 </body>
 </html>
 '''
