@@ -577,6 +577,7 @@ def page(m):
   <footer class="ft">
     <div class="wrap ft-in">
       <span>© 2026 Standard. Автозапчасти Toyota и Lexus, Актау.</span>
+      <span>ИП Мамыров Д · <a href="/privacy/" style="color:inherit">Политика конфиденциальности</a></span>
       <span>Toyota и Lexus — товарные знаки их правообладателей.</span>
     </div>
   </footer>
