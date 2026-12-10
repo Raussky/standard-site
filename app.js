@@ -33,9 +33,9 @@
     var dark = S.dark;
     function L(ru, kz) { return kk ? kz : ru; }
 
-    // Время в Актау: UTC+5, магазин работает с 09:00 до 19:00
+    // Время в Актау: UTC+5, магазин работает с 09:00 до 18:00
     var now = new Date(Date.now() + 5 * 3600 * 1000);
-    var open = now.getUTCHours() >= 9 && now.getUTCHours() < 19;
+    var open = now.getUTCHours() >= 9 && now.getUTCHours() < 18;
     var today = pad(now.getUTCDate()) + '.' + pad(now.getUTCMonth() + 1) + '.' + String(now.getUTCFullYear()).slice(2);
 
     var hello = L('Здравствуйте! ', 'Сәлеметсіз бе! ');
@@ -81,7 +81,7 @@
       },
       openCls: open ? 'open' : '',
       statusText: open
-        ? L('Сейчас открыто, до 19:00', 'Қазір ашық, 19:00-ге дейін')
+        ? L('Сейчас открыто, до 18:00', 'Қазір ашық, 18:00-ге дейін')
         : L('Сейчас закрыто, откроемся в 09:00', 'Қазір жабық, 09:00-де ашыламыз'),
       today: today,
       ph: {

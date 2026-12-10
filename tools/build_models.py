@@ -361,7 +361,7 @@ def faqs(m):
          'Часть деталей есть в магазине, остальное привезём под заказ. Что есть прямо сейчас, ответим в WhatsApp, '
          'а цену и срок заказа называем до оплаты.'),
         ('Можно ли забрать сегодня или заказать доставку?',
-         'Забрать можно в магазине на рынке Алем-Т, 21 мкр, 2/1, первый этаж, с 09:00 до 19:00. По Актау привезём.'),
+         'Забрать можно в магазине на рынке Алем-Т, 21 мкр, 2/1, первый этаж, с 09:00 до 18:00. По Актау привезём.'),
     ]
 
 
@@ -546,7 +546,7 @@ def page(m):
       <div class="info">
         <div class="cell">
           <span class="k">Время работы</span>
-          <span class="v m">09:00 – 19:00</span>
+          <span class="v m">09:00 – 18:00</span>
           <span class="status m"><span class="dot {{{{openCls}}}}" aria-hidden="true"></span><b>{{{{statusText}}}}</b></span>
         </div>
         <div class="cell">
@@ -583,7 +583,7 @@ def page(m):
   </footer>
 
 </div>
-<script src="/app.js?v=3"></script>
+<script src="/app.js?v=2"></script>
 </body>
 </html>
 '''
