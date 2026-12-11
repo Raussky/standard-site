@@ -143,7 +143,15 @@
         if (node.nodeValue.indexOf('{{') >= 0) bindings.push({ node: node, tpl: node.nodeValue, text: true });
         return;
       }
+      // Шаблоны, которые tools/prerender.py вынес в data-tpl-*: в самом атрибуте и тексте уже стоят
+      // значения по умолчанию, чтобы бот видел настоящие ссылки и названия без запуска JS
       Array.prototype.forEach.call(node.attributes, function (a) {
+        if (a.name.indexOf('data-tpl-') === 0) {
+          var target = a.name.slice(9);
+          if (target === 'text') bindings.push({ el: node, tpl: a.value, text: true });
+          else bindings.push({ el: node, name: target, tpl: a.value });
+          return;
+        }
         if (a.value.indexOf('{{') >= 0) bindings.push({ el: node, name: a.name, tpl: a.value });
       });
       if (node.hasAttribute('data-if')) ifs.push({ el: node, key: node.getAttribute('data-if') });
@@ -155,7 +163,9 @@
     document.documentElement.lang = S.lang;
     bindings.forEach(function (b) {
       var val = fill(b.tpl, V);
-      if (b.text) {
+      if (b.text && b.el) {
+        if (b.el.textContent !== val) b.el.textContent = val;
+      } else if (b.text) {
         if (b.node.nodeValue !== val) b.node.nodeValue = val;
       } else if (b.name === 'value') {
         if (b.el.value !== val) b.el.value = val;

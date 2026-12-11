@@ -28,12 +28,12 @@
 <link rel="stylesheet" href="/assets/site.css?v=5">
 </head>
 <body>
-<div id="top" class="page {{themeCls}} {{langCls}}">
+<div id="top" class="page  " data-tpl-class="page {{themeCls}} {{langCls}}">
 
   <header class="hd">
     <div class="wrap hd-in">
       <a href="#top" class="logo d" aria-label="Standard">Standard<i aria-hidden="true"></i></a>
-      <nav class="nav" aria-label="{{a11y.nav}}">
+      <nav class="nav" aria-label="Разделы сайта" data-tpl-aria-label="{{a11y.nav}}">
         <a href="#zapchasti"><span lang="ru">Запчасти</span><span lang="kk">Бөлшектер</span></a>
         <a href="#modeli"><span lang="ru">Модели</span><span lang="kk">Модельдер</span></a>
         <a href="#kak-zakazat"><span lang="ru">Как заказать</span><span lang="kk">Тапсырыс беру</span></a>
@@ -41,11 +41,11 @@
         <a href="#kontakty"><span lang="ru">Контакты</span><span lang="kk">Байланыс</span></a>
       </nav>
       <div class="tools">
-        <div class="seg" role="group" aria-label="{{a11y.lang}}">
-          <button type="button" class="{{ruCls}}" aria-pressed="{{isRu}}">РУС</button>
-          <button type="button" class="{{kkCls}}" aria-pressed="{{isKk}}">ҚАЗ</button>
+        <div class="seg" role="group" aria-label="Язык" data-tpl-aria-label="{{a11y.lang}}">
+          <button type="button" class="on" aria-pressed="true" data-tpl-class="{{ruCls}}" data-tpl-aria-pressed="{{isRu}}">РУС</button>
+          <button type="button" class="" aria-pressed="false" data-tpl-class="{{kkCls}}" data-tpl-aria-pressed="{{isKk}}">ҚАЗ</button>
         </div>
-        <button type="button" class="ico" aria-label="{{a11y.theme}}">
+        <button type="button" class="ico" aria-label="Включить светлую тему" data-tpl-aria-label="{{a11y.theme}}">
           <span class="sx" data-if="isDark">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
           </span>
@@ -54,7 +54,7 @@
           </span>
         </button>
         <a class="hd-tel m" href="tel:+77756107077">+7 775 610 70 77</a>
-        <a class="btn btn-p hd-wa" href="{{waHello}}" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <a class="btn btn-p hd-wa" href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D1%8C%20%D0%BD%D0%B0%20Toyota%20%2F%20Lexus." target="_blank" rel="noopener" aria-label="WhatsApp" data-tpl-href="{{waHello}}">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19L4 20z"></path></svg>
           <span>WhatsApp</span>
         </a>
@@ -65,13 +65,13 @@
   <section class="vband">
     <div class="vband-v">
       <!-- без autoplay: app.js запускает видео, только если не включено «уменьшить движение» -->
-      <video muted loop playsinline preload="none" poster="assets/camry-poster.jpg?v=3" role="img" aria-label="{{a11y.scene}}">
+      <video preload="none" poster="assets/camry-poster.jpg?v=3" role="img" aria-label="Белая Toyota Camry едет по трассе в степи на закате" data-tpl-aria-label="{{a11y.scene}}" muted loop playsinline>
         <source src="assets/camry-drive.mp4?v=3" type="video/mp4">
       </video>
     </div>
     <div class="wrap vband-in">
       <div class="vband-top">
-        <p class="status m"><span class="dot {{openCls}}" aria-hidden="true"></span><b>{{statusText}}</b><span lang="ru">Актау, 21 мкр, Алем-Т</span><span lang="kk">Ақтау, 21 ш/а, Алем-Т</span></p>
+        <p class="status m"><span class="dot " aria-hidden="true" data-tpl-class="dot {{openCls}}"></span><b data-tpl-text="{{statusText}}">Ежедневно с 09:00 до 18:00</b><span lang="ru">Актау, 21 мкр, Алем-Т</span><span lang="kk">Ақтау, 21 ш/а, Алем-Т</span></p>
         <h1 class="vk"><span lang="ru">Автозапчасти Toyota и Lexus в Актау</span><span lang="kk">Ақтаудағы Toyota және Lexus автобөлшектері</span></h1>
         <p class="h1 d">
           <span class="ln"><span class="ln-i" lang="ru">Мы любим и знаем</span><span class="ln-i out" lang="kk">Toyota мен Lexus-ты</span></span>
@@ -133,40 +133,41 @@
           <text font-family="'Fira Sans',Arial,sans-serif" font-size="12.5" font-weight="600" letter-spacing="1.4" fill="#fff"><textPath href="#stp-kk" textLength="278">ТҮПНҰСҚА · АНАЛОГ · ТАПСЫРЫС ·</textPath></text>
         </svg>
 
-        <div class="tag {{vinCls}}">
+        <div class="tag " data-tpl-class="tag {{vinCls}}">
           <div class="hole" aria-hidden="true"></div>
-          <div class="tag-h m"><span>STANDARD / AKTAU</span><span>{{today}}</span></div>
+          <div class="tag-h m"><span>STANDARD / AKTAU</span><span data-tpl-text="{{today}}"></span></div>
           <h2 class="tag-t d"><span lang="ru">Заявка на подбор</span><span lang="kk">Бөлшекке өтінім</span></h2>
 
           <div class="fld">
             <span class="lab" id="lab-brand"><span lang="ru">Марка</span><span lang="kk">Марка</span></span>
             <div class="bseg" role="group" aria-labelledby="lab-brand">
-              <button type="button" class="{{toyotaCls}}" aria-pressed="{{isToyota}}">Toyota</button>
-              <button type="button" class="{{lexusCls}}" aria-pressed="{{isLexus}}">Lexus</button>
+              <button type="button" class="on" aria-pressed="true" data-tpl-class="{{toyotaCls}}" data-tpl-aria-pressed="{{isToyota}}">Toyota</button>
+              <button type="button" class="" aria-pressed="false" data-tpl-class="{{lexusCls}}" data-tpl-aria-pressed="{{isLexus}}">Lexus</button>
             </div>
           </div>
           <div class="fld">
             <label for="f-model"><span lang="ru">Модель и год</span><span lang="kk">Модель және жылы</span></label>
-            <input id="f-model" type="text" autocomplete="off" placeholder="{{ph.model}}" value="{{model}}">
+            <input id="f-model" type="text" autocomplete="off" placeholder="Land Cruiser 200, 2015" value="" data-tpl-placeholder="{{ph.model}}" data-tpl-value="{{model}}">
           </div>
           <div class="fld vinf">
             <label for="f-vin"><span lang="ru">VIN-код</span><span lang="kk">VIN-код</span></label>
-            <input id="f-vin" class="vin" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="JTM•••••••••••••••" value="{{vin}}" aria-describedby="f-vin-hint">
+            <input id="f-vin" class="vin" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="JTM•••••••••••••••" value="" aria-describedby="f-vin-hint" data-tpl-value="{{vin}}">
             <div class="flap" aria-hidden="true"></div>
             <span class="okst d" aria-hidden="true"><span lang="ru">Принято</span><span lang="kk">Қабылданды</span></span>
-            <div id="f-vin-hint" class="hint {{vinCls}}"><span>{{vinHint}}</span><span class="m">{{vinLen}}/17</span></div>
+            <div id="f-vin-hint" class="hint " data-tpl-class="hint {{vinCls}}"><span data-tpl-text="{{vinHint}}">17 знаков, без букв I, O и Q</span><span class="m" data-tpl-text="{{vinLen}}/17">0/17</span></div>
           </div>
           <div class="fld">
             <label for="f-part"><span lang="ru">Какая деталь нужна</span><span lang="kk">Қандай бөлшек керек</span></label>
-            <input id="f-part" type="text" autocomplete="off" placeholder="{{ph.part}}" value="{{part}}">
+            <input id="f-part" type="text" autocomplete="off" placeholder="Например, передние колодки" value="" data-tpl-placeholder="{{ph.part}}" data-tpl-value="{{part}}">
           </div>
 
           <div class="fld">
             <span class="lab"><span lang="ru">Сообщение</span><span lang="kk">Хабарлама</span></span>
-            <div class="msg m" aria-live="polite">{{msg}}</div>
+            <div class="msg m" aria-live="polite" data-tpl-text="{{msg}}">Здравствуйте! Нужна деталь.
+Авто: Toyota</div>
           </div>
 
-          <a class="btn btn-p" href="{{waHref}}" target="_blank" rel="noopener">
+          <a class="btn btn-p" href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D1%8C.%0A%D0%90%D0%B2%D1%82%D0%BE%3A%20Toyota" target="_blank" rel="noopener" data-tpl-href="{{waHref}}">
             <span lang="ru">Отправить в WhatsApp</span><span lang="kk">WhatsApp-қа жіберу</span>
             <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
           </a>
@@ -204,7 +205,7 @@
     </div>
   </div>
 
-  <div class="mq" aria-label="{{a11y.models}}">
+  <div class="mq" aria-label="Модели, на которые подбираем запчасти" data-tpl-aria-label="{{a11y.models}}">
     <div class="mq-t"><span class="mq-i d">Land Cruiser 300</span><span class="mq-i d">Land Cruiser 200</span><span class="mq-i d">Land Cruiser 100</span><span class="mq-i d">Prado 150</span><span class="mq-i d">Prado 120</span><span class="mq-i d">Camry</span><span class="mq-i d">Corolla</span><span class="mq-i d">RAV4</span><span class="mq-i d">Hilux</span><span class="mq-i d">Highlander</span><span class="mq-i d">4Runner</span><span class="mq-i d">Lexus LX</span><span class="mq-i d">Lexus GX</span><span class="mq-i d">Lexus RX</span><span class="mq-i d">Lexus ES</span><span class="mq-i d">Lexus IS</span><span class="mq-i d" aria-hidden="true">Land Cruiser 300</span><span class="mq-i d" aria-hidden="true">Land Cruiser 200</span><span class="mq-i d" aria-hidden="true">Land Cruiser 100</span><span class="mq-i d" aria-hidden="true">Prado 150</span><span class="mq-i d" aria-hidden="true">Prado 120</span><span class="mq-i d" aria-hidden="true">Camry</span><span class="mq-i d" aria-hidden="true">Corolla</span><span class="mq-i d" aria-hidden="true">RAV4</span><span class="mq-i d" aria-hidden="true">Hilux</span><span class="mq-i d" aria-hidden="true">Highlander</span><span class="mq-i d" aria-hidden="true">4Runner</span><span class="mq-i d" aria-hidden="true">Lexus LX</span><span class="mq-i d" aria-hidden="true">Lexus GX</span><span class="mq-i d" aria-hidden="true">Lexus RX</span><span class="mq-i d" aria-hidden="true">Lexus ES</span><span class="mq-i d" aria-hidden="true">Lexus IS</span>
     </div>
   </div>
@@ -221,10 +222,10 @@
       </div>
 
       <div class="car">
-        <div class="car-cap" aria-live="polite"><span class="m">{{capNum}}</span><span class="d">{{capName}}</span></div>
+        <div class="car-cap" aria-live="polite"><span class="m" data-tpl-text="{{capNum}}">01–07</span><span class="d" data-tpl-text="{{capName}}">Выберите узел на автомобиле</span></div>
         <div class="car-box">
           <div class="road" aria-hidden="true"></div>
-          <div class="car-st {{xr}}">
+          <div class="car-st " data-tpl-class="car-st {{xr}}">
             <svg viewBox="0 0 900 320" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <g class="spd"><path d="M0 110h48"></path><path d="M12 152h30"></path><path d="M0 194h52"></path></g>
               <path class="beam f-sig" d="M757 148L896 118V214L757 170Z" stroke="none"></path>
@@ -247,26 +248,26 @@
               <g class="pt pt6"><path pathLength="1" d="M612 158L548 170V194L612 198Z M548 192L224 224"></path><circle pathLength="1" cx="210" cy="226" r="14"></circle></g>
               <g class="pt pt7"><rect pathLength="1" x="716" y="174" width="24" height="34" rx="4"></rect><path pathLength="1" d="M716 184h24M716 198h24 M722 174v-8h12v8"></path></g>
             </svg>
-            <a class="hs {{hs.h1.cls}}" style="left: 72.9%; top: 50.6%" href="{{hs.h1.href}}" target="_blank" rel="noopener" aria-label="{{hs.h1.name}}"><b class="m">01</b></a>
-            <a class="hs {{hs.h2.cls}}" style="left: 23.3%; top: 70.6%" href="{{hs.h2.href}}" target="_blank" rel="noopener" aria-label="{{hs.h2.name}}"><b class="m">02</b></a>
-            <a class="hs {{hs.h3.cls}}" style="left: 56.9%; top: 44.4%" href="{{hs.h3.href}}" target="_blank" rel="noopener" aria-label="{{hs.h3.name}}"><b class="m">03</b></a>
-            <a class="hs {{hs.h4.cls}}" style="left: 67.8%; top: 70.6%" href="{{hs.h4.href}}" target="_blank" rel="noopener" aria-label="{{hs.h4.name}}"><b class="m">04</b></a>
-            <a class="hs {{hs.h5.cls}}" style="left: 12.4%; top: 50%" href="{{hs.h5.href}}" target="_blank" rel="noopener" aria-label="{{hs.h5.name}}"><b class="m">05</b></a>
-            <a class="hs {{hs.h6.cls}}" style="left: 46.7%; top: 64.4%" href="{{hs.h6.href}}" target="_blank" rel="noopener" aria-label="{{hs.h6.name}}"><b class="m">06</b></a>
-            <a class="hs {{hs.h7.cls}}" style="left: 80.9%; top: 60%" href="{{hs.h7.href}}" target="_blank" rel="noopener" aria-label="{{hs.h7.name}}"><b class="m">07</b></a>
+            <a class="hs " style="left: 72.9%; top: 50.6%" href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%94%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%B5%D0%BB%D1%8C.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" aria-label="Двигатель" data-tpl-class="hs {{hs.h1.cls}}" data-tpl-href="{{hs.h1.href}}" data-tpl-aria-label="{{hs.h1.name}}"><b class="m">01</b></a>
+            <a class="hs " style="left: 23.3%; top: 70.6%" href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%9F%D0%BE%D0%B4%D0%B2%D0%B5%D1%81%D0%BA%D0%B0%20%D0%B8%20%D1%85%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" aria-label="Подвеска и ходовая" data-tpl-class="hs {{hs.h2.cls}}" data-tpl-href="{{hs.h2.href}}" data-tpl-aria-label="{{hs.h2.name}}"><b class="m">02</b></a>
+            <a class="hs " style="left: 56.9%; top: 44.4%" href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%A0%D1%83%D0%BB%D0%B5%D0%B2%D0%BE%D0%B5%20%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" aria-label="Рулевое управление" data-tpl-class="hs {{hs.h3.cls}}" data-tpl-href="{{hs.h3.href}}" data-tpl-aria-label="{{hs.h3.name}}"><b class="m">03</b></a>
+            <a class="hs " style="left: 67.8%; top: 70.6%" href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%A2%D0%BE%D1%80%D0%BC%D0%BE%D0%B7%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" aria-label="Тормозная система" data-tpl-class="hs {{hs.h4.cls}}" data-tpl-href="{{hs.h4.href}}" data-tpl-aria-label="{{hs.h4.name}}"><b class="m">04</b></a>
+            <a class="hs " style="left: 12.4%; top: 50%" href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%A2%D0%BE%D0%BF%D0%BB%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" aria-label="Топливная система" data-tpl-class="hs {{hs.h5.cls}}" data-tpl-href="{{hs.h5.href}}" data-tpl-aria-label="{{hs.h5.name}}"><b class="m">05</b></a>
+            <a class="hs " style="left: 46.7%; top: 64.4%" href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BC%D0%B8%D1%81%D1%81%D0%B8%D1%8F.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" aria-label="Трансмиссия" data-tpl-class="hs {{hs.h6.cls}}" data-tpl-href="{{hs.h6.href}}" data-tpl-aria-label="{{hs.h6.name}}"><b class="m">06</b></a>
+            <a class="hs " style="left: 80.9%; top: 60%" href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%A0%D0%B0%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" aria-label="Расходные материалы" data-tpl-class="hs {{hs.h7.cls}}" data-tpl-href="{{hs.h7.href}}" data-tpl-aria-label="{{hs.h7.name}}"><b class="m">07</b></a>
           </div>
         </div>
       </div>
 
       <div class="rows">
         
-          <a class="row rv {{cat1.cls}}" href="{{cat1.href}}" target="_blank" rel="noopener"><span class="row-n m">01</span><span class="row-t d">{{cat1.name}}</span><span class="row-x">{{cat1.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
-          <a class="row rv {{cat2.cls}}" href="{{cat2.href}}" target="_blank" rel="noopener"><span class="row-n m">02</span><span class="row-t d">{{cat2.name}}</span><span class="row-x">{{cat2.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
-          <a class="row rv {{cat3.cls}}" href="{{cat3.href}}" target="_blank" rel="noopener"><span class="row-n m">03</span><span class="row-t d">{{cat3.name}}</span><span class="row-x">{{cat3.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
-          <a class="row rv {{cat4.cls}}" href="{{cat4.href}}" target="_blank" rel="noopener"><span class="row-n m">04</span><span class="row-t d">{{cat4.name}}</span><span class="row-x">{{cat4.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
-          <a class="row rv {{cat5.cls}}" href="{{cat5.href}}" target="_blank" rel="noopener"><span class="row-n m">05</span><span class="row-t d">{{cat5.name}}</span><span class="row-x">{{cat5.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
-          <a class="row rv {{cat6.cls}}" href="{{cat6.href}}" target="_blank" rel="noopener"><span class="row-n m">06</span><span class="row-t d">{{cat6.name}}</span><span class="row-x">{{cat6.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
-          <a class="row rv {{cat7.cls}}" href="{{cat7.href}}" target="_blank" rel="noopener"><span class="row-n m">07</span><span class="row-t d">{{cat7.name}}</span><span class="row-x">{{cat7.ex}}</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+          <a class="row rv " href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%94%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%B5%D0%BB%D1%8C.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" data-tpl-class="row rv {{cat1.cls}}" data-tpl-href="{{cat1.href}}"><span class="row-n m">01</span><span class="row-t d" data-tpl-text="{{cat1.name}}">Двигатель</span><span class="row-x" data-tpl-text="{{cat1.ex}}">Ремни, цепи, прокладки, помпы, опоры</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+          <a class="row rv " href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%9F%D0%BE%D0%B4%D0%B2%D0%B5%D1%81%D0%BA%D0%B0%20%D0%B8%20%D1%85%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" data-tpl-class="row rv {{cat2.cls}}" data-tpl-href="{{cat2.href}}"><span class="row-n m">02</span><span class="row-t d" data-tpl-text="{{cat2.name}}">Подвеска и ходовая</span><span class="row-x" data-tpl-text="{{cat2.ex}}">Амортизаторы, рычаги, шаровые, ступицы, сайлентблоки</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+          <a class="row rv " href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%A0%D1%83%D0%BB%D0%B5%D0%B2%D0%BE%D0%B5%20%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" data-tpl-class="row rv {{cat3.cls}}" data-tpl-href="{{cat3.href}}"><span class="row-n m">03</span><span class="row-t d" data-tpl-text="{{cat3.name}}">Рулевое управление</span><span class="row-x" data-tpl-text="{{cat3.ex}}">Рейки, наконечники, тяги, насосы ГУР</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+          <a class="row rv " href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%A2%D0%BE%D1%80%D0%BC%D0%BE%D0%B7%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" data-tpl-class="row rv {{cat4.cls}}" data-tpl-href="{{cat4.href}}"><span class="row-n m">04</span><span class="row-t d" data-tpl-text="{{cat4.name}}">Тормозная система</span><span class="row-x" data-tpl-text="{{cat4.ex}}">Колодки, диски, суппорты, шланги</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+          <a class="row rv " href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%A2%D0%BE%D0%BF%D0%BB%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" data-tpl-class="row rv {{cat5.cls}}" data-tpl-href="{{cat5.href}}"><span class="row-n m">05</span><span class="row-t d" data-tpl-text="{{cat5.name}}">Топливная система</span><span class="row-x" data-tpl-text="{{cat5.ex}}">Насосы, форсунки, фильтры</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+          <a class="row rv " href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BC%D0%B8%D1%81%D1%81%D0%B8%D1%8F.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" data-tpl-class="row rv {{cat6.cls}}" data-tpl-href="{{cat6.href}}"><span class="row-n m">06</span><span class="row-t d" data-tpl-text="{{cat6.name}}">Трансмиссия</span><span class="row-x" data-tpl-text="{{cat6.ex}}">Сцепление, приводы, ШРУСы, сальники</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+          <a class="row rv " href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%3A%20%D0%A0%D0%B0%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" data-tpl-class="row rv {{cat7.cls}}" data-tpl-href="{{cat7.href}}"><span class="row-n m">07</span><span class="row-t d" data-tpl-text="{{cat7.name}}">Расходные материалы</span><span class="row-x" data-tpl-text="{{cat7.ex}}">Масла, фильтры, свечи, жидкости</span><span class="row-a" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
       </div>
     </div>
   </section>
@@ -364,21 +365,21 @@
           <h3 class="d"><span lang="ru">Оригинал</span><span lang="kk">Түпнұсқа</span></h3>
           <p lang="ru">Деталь с каталожным номером Toyota или Lexus. Подбираем по VIN, чтобы она подошла именно к вашей комплектации, а не просто к модели.</p>
           <p lang="kk">Toyota немесе Lexus каталог нөмірі бар бөлшек. Тек модельге емес, дәл сіздің комплектацияңызға келуі үшін VIN бойынша таңдаймыз.</p>
-          <a class="lnk" href="{{kindHref.o}}" target="_blank" rel="noopener"><span lang="ru">Спросить про оригинал в WhatsApp</span><span lang="kk">Түпнұсқа туралы WhatsApp-та сұрау</span></a>
+          <a class="lnk" href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%BE%D1%80%D0%B8%D0%B3%D0%B8%D0%BD%D0%B0%D0%BB.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" data-tpl-href="{{kindHref.o}}"><span lang="ru">Спросить про оригинал в WhatsApp</span><span lang="kk">Түпнұсқа туралы WhatsApp-та сұрау</span></a>
         </article>
         <article class="panel">
           <div class="num m"><span lang="ru">Обычно дешевле</span><span lang="kk">Әдетте арзанырақ</span></div>
           <h3 class="d"><span lang="ru">Аналог</span><span lang="kk">Аналог</span></h3>
           <p lang="ru">Деталь другого производителя под тот же каталожный номер. Обычно дешевле оригинала. Подскажем, где аналог служит не хуже, а где лучше взять оригинал.</p>
           <p lang="kk">Сол каталог нөміріне сай басқа өндірушінің бөлшегі. Әдетте түпнұсқадан арзан. Аналог қай жерде кем түспейтінін, қай жерде түпнұсқа алған дұрыс екенін айтамыз.</p>
-          <a class="lnk" href="{{kindHref.a}}" target="_blank" rel="noopener"><span lang="ru">Спросить про аналог в WhatsApp</span><span lang="kk">Аналог туралы WhatsApp-та сұрау</span></a>
+          <a class="lnk" href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B0%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" data-tpl-href="{{kindHref.a}}"><span lang="ru">Спросить про аналог в WhatsApp</span><span lang="kk">Аналог туралы WhatsApp-та сұрау</span></a>
         </article>
         <article class="panel">
           <div class="num m"><span lang="ru">Цена и срок до оплаты</span><span lang="kk">Бағасы мен мерзімі төлемге дейін</span></div>
           <h3 class="d"><span lang="ru">Под заказ</span><span lang="kk">Тапсырыспен</span></h3>
           <p lang="ru">Если детали нет в наличии, привезём её под заказ. Цену и срок называем до оплаты, чтобы вы решали с цифрами на руках.</p>
           <p lang="kk">Бөлшек қоймада болмаса, тапсырыспен әкелеміз. Шешімді нақты сандармен қабылдауыңыз үшін бағасы мен мерзімін төлемге дейін айтамыз.</p>
-          <a class="lnk" href="{{kindHref.z}}" target="_blank" rel="noopener"><span lang="ru">Заказать деталь в WhatsApp</span><span lang="kk">Бөлшекке WhatsApp-та тапсырыс беру</span></a>
+          <a class="lnk" href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D1%8C%20%D0%BF%D0%BE%D0%B4%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7.%20%D0%90%D0%B2%D1%82%D0%BE%3A%20" target="_blank" rel="noopener" data-tpl-href="{{kindHref.z}}"><span lang="ru">Заказать деталь в WhatsApp</span><span lang="kk">Бөлшекке WhatsApp-та тапсырыс беру</span></a>
         </article>
       </div>
     </div>
@@ -444,12 +445,12 @@
         <div class="cell rv">
           <span class="k m"><span lang="ru">Время работы</span><span lang="kk">Жұмыс уақыты</span></span>
           <span class="v m">09:00 – 18:00</span>
-          <span class="status m"><span class="dot {{openCls}}" aria-hidden="true"></span><b>{{statusText}}</b></span>
+          <span class="status m"><span class="dot " aria-hidden="true" data-tpl-class="dot {{openCls}}"></span><b data-tpl-text="{{statusText}}">Ежедневно с 09:00 до 18:00</b></span>
         </div>
         <div class="cell rv">
           <span class="k m"><span lang="ru">Телефон</span><span lang="kk">Телефон</span></span>
           <a class="v m" href="tel:+77756107077">+7 775 610 70 77</a>
-          <a class="lnk" href="{{waHello}}" target="_blank" rel="noopener"><span lang="ru">Написать в WhatsApp</span><span lang="kk">WhatsApp-қа жазу</span></a>
+          <a class="lnk" href="https://wa.me/77756107077?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D1%8C%20%D0%BD%D0%B0%20Toyota%20%2F%20Lexus." target="_blank" rel="noopener" data-tpl-href="{{waHello}}"><span lang="ru">Написать в WhatsApp</span><span lang="kk">WhatsApp-қа жазу</span></a>
         </div>
         <div class="cell rv">
           <span class="k m">Instagram</span>
@@ -465,7 +466,7 @@
         <picture>
           <source media="(max-width:560px)" srcset="https://static.maps.2gis.com/1.0?s=400x460&amp;c=43.644424,51.178673&amp;z=17&amp;pt=43.644424,51.178673~k:p~c:rd" width="400" height="460">
           <source media="(max-width:1000px)" srcset="https://static.maps.2gis.com/1.0?s=800x460&amp;c=43.644424,51.178673&amp;z=17&amp;pt=43.644424,51.178673~k:p~c:rd" width="800" height="460">
-          <img src="https://static.maps.2gis.com/1.0?s=1280x460&amp;c=43.644424,51.178673&amp;z=17&amp;pt=43.644424,51.178673~k:p~c:rd" alt="{{a11y.map}}" width="1280" height="460" loading="lazy">
+          <img src="https://static.maps.2gis.com/1.0?s=1280x460&amp;c=43.644424,51.178673&amp;z=17&amp;pt=43.644424,51.178673~k:p~c:rd" alt="Магазин Standard на карте 2ГИС" width="1280" height="460" loading="lazy" data-tpl-alt="{{a11y.map}}">
         </picture>
         <span class="map-go"><span lang="ru">Построить маршрут в 2ГИС</span><span lang="kk">2ГИС-те бағыт құру</span></span>
       </a>
@@ -489,6 +490,6 @@
   </footer>
 
 </div>
-<script src="/app.js?v=5"></script>
+<script src="/app.js?v=6"></script>
 </body>
 </html>
