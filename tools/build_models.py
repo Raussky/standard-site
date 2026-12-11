@@ -6,8 +6,15 @@
 """
 import json
 import os
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
 from html import escape
 from urllib.parse import quote
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import prerender  # noqa: E402
 
 SITE = 'https://stdparts.kz'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -583,7 +590,7 @@ def page(m):
   </footer>
 
 </div>
-<script src="/app.js?v=5"></script>
+<script src="/app.js?v=6"></script>
 </body>
 </html>
 '''
@@ -597,18 +604,23 @@ def index_links():
         for m in MODELS)
 
 
+def lastmod(path):
+    """Дата последнего изменения страницы: из git, а если файл ещё не закоммичен или изменён — сегодня."""
+    rel = os.path.relpath(path, ROOT)
+    run = lambda *a: subprocess.run(['git', '-C', ROOT, *a], capture_output=True, text=True)
+    changed = run('status', '--porcelain', '--', rel).stdout.strip()
+    date = run('log', '-1', '--format=%cs', '--', rel).stdout.strip()
+    if changed or not date:
+        return datetime.now(timezone(timedelta(hours=5))).date().isoformat()  # Актау, UTC+5
+    return date
+
+
 def main():
     for m in MODELS:
         d = os.path.join(ROOT, m['slug'])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, 'index.html'), 'w') as f:
             f.write(page(m))
-
-    urls = [SITE + '/'] + [f"{SITE}/{m['slug']}/" for m in MODELS]
-    with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-        f.writelines(f'  <url><loc>{u}</loc></url>\n' for u in urls)
-        f.write('</urlset>\n')
 
     # Ссылки на главной держим в синхроне с MODELS
     ip = os.path.join(ROOT, 'index.html')
@@ -617,7 +629,17 @@ def main():
     assert a in s and b in s, 'в index.html нет маркеров models:start/end'
     s = s[:s.index(a) + len(a)] + '\n' + index_links() + '\n        ' + s[s.index(b):]
     open(ip, 'w').write(s)
-    print(f'{len(MODELS)} страниц, sitemap: {len(urls)} адресов')
+
+    # Значения вместо {{…}} в HTML, чтобы бот видел настоящие ссылки и тексты без JS
+    prerender.main()
+
+    pages = [(SITE + '/', ip)] + [
+        (f"{SITE}/{m['slug']}/", os.path.join(ROOT, m['slug'], 'index.html')) for m in MODELS]
+    with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        f.writelines(f'  <url><loc>{u}</loc><lastmod>{lastmod(p)}</lastmod></url>\n' for u, p in pages)
+        f.write('</urlset>\n')
+    print(f'{len(MODELS)} страниц, sitemap: {len(pages)} адресов')
 
 
 if __name__ == '__main__':
