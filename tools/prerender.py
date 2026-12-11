@@ -182,7 +182,17 @@ def html_files():
                 yield os.path.join(d, f)
 
 
+def check_texts():
+    """Русские тексты из values() должны дословно быть в app.js, иначе бот и посетитель увидят разное."""
+    import inspect
+    own = {'Ежедневно с 09:00 до 18:00'}  # есть только в HTML без JS
+    src = inspect.getsource(values)
+    stale = [t for t in re.findall(r"'([^'\n]*[А-Яа-яЁё][^'\n]*)'", src) if t not in _app and t not in own]
+    assert not stale, f'тексты в tools/prerender.py разошлись с app.js, поправьте values(): {stale}'
+
+
 def main():
+    check_texts()
     n = 0
     for p in sorted(html_files()):
         s = open(p, encoding='utf-8').read()
