@@ -71,6 +71,7 @@
       themeCls: dark ? '' : 'light',
       langCls: kk ? 'kk' : '',
       oils: L('/motornoe-maslo/', '/kk/motornoe-maslo/'),
+      brake: L('/tormoznaya-zhidkost/', '/kk/tormoznaya-zhidkost/'),
       isDark: dark,
       isLight: !dark,
       isRu: !kk,
@@ -300,32 +301,6 @@
         c.animate([{ transform: 'rotateX(-90deg)' }, { transform: 'none' }],
           { duration: 260, delay: 30 * n++, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'backwards' });
       }
-    });
-  }
-
-  // Цифры набегают с нуля, как одометр, когда попадают на экран
-  function countUp(el) {
-    var fin = el.dataset.to, to = parseFloat(fin), dec = (fin.split('.')[1] || '').length, t0;
-    requestAnimationFrame(function tick(t) {
-      t0 = t0 || t;
-      var k = Math.min((t - t0) / 1400, 1);
-      el.textContent = k < 1 ? (to * (1 - Math.pow(1 - k, 3))).toFixed(dec).padStart(fin.length, '0') : fin;
-      if (k < 1) requestAnimationFrame(tick);
-    });
-  }
-  if ('IntersectionObserver' in window && !reduced.matches) {
-    var co = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        co.unobserve(e.target);
-        countUp(e.target);
-      });
-    }, { threshold: 0.6 });
-    document.querySelectorAll('.cnt').forEach(function (el) {
-      if (!el.getClientRects().length) return; // текст на скрытом языке не трогаем, иначе он останется нулями
-      el.dataset.to = el.textContent;
-      el.textContent = el.textContent.replace(/\d/g, '0');
-      co.observe(el);
     });
   }
 

@@ -133,7 +133,7 @@ $help = WA . '?text=' . rawurlencode(t('Здравствуйте! Подскаж
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/fira-sans-extra-condensed-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fira-sans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 </head>
 <body>
 <div id="top" class="page <?= t('', 'kk') ?>" data-tpl-class="page {{themeCls}} {{langCls}}">
@@ -279,7 +279,7 @@ $help = WA . '?text=' . rawurlencode(t('Здравствуйте! Подскаж
   </footer>
 
 </div>
-<script src="/app.js?v=7"></script>
+<script src="/app.js?v=8"></script>
 <?php if (!$p && $items): ?>
 <script src="/assets/katalog.js?v=1"></script>
 <?php endif ?>

@@ -57,7 +57,7 @@ def values(brand, model):
         return wa(hello + 'Интересует ' + name + '. Авто: ' + (car if model else ''))
 
     V = {
-        'themeCls': '', 'langCls': '', 'oils': '/motornoe-maslo/',
+        'themeCls': '', 'langCls': '', 'oils': '/motornoe-maslo/', 'brake': '/tormoznaya-zhidkost/',
         'isDark': True, 'isLight': False, 'isRu': True, 'isKk': False,
         'ruCls': 'on', 'kkCls': '',
         'a11y': {
