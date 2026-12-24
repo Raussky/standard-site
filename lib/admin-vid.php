@@ -65,7 +65,7 @@ $toast = $err ? '' : ([
 <link rel="icon" type="image/png" href="/assets/icon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <link rel="stylesheet" href="/assets/site.css?v=6">
-<link rel="stylesheet" href="/assets/admin.css?v=1">
+<link rel="stylesheet" href="/assets/admin.css?v=2">
 </head>
 <body>
 <?php if (!$inside): ?>
