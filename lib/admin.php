@@ -117,8 +117,3 @@ function save_photo(array $f): string
     if (!move_uploaded_file($f['tmp_name'], FOTO . "/$name")) throw new RuntimeException('Не удалось сохранить фото в папку foto');
     return $name;
 }
-
-function drop_photo(string $name): void
-{
-    if ($name !== '') @unlink(FOTO . '/' . basename($name));
-}

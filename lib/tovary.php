@@ -93,6 +93,89 @@ function change_products(callable $fn): void
     flock($lock, LOCK_UN);
 }
 
+/** Какими были товары до последнего изменения сразу у нескольких или удаления. */
+function undo_list(): array
+{
+    $a = json_decode((string)@file_get_contents(DATA . '/nazad.json'), true);
+    return is_array($a) ? $a : [];
+}
+
+/**
+ * Меняет выбранные товары так, чтобы это можно было отменить. $fn возвращает новый товар или null, если его удалить.
+ * Помнит только последнее действие. Возвращает, сколько товаров затронуто.
+ */
+function change_many(array $ids, callable $fn): int
+{
+    $was = $gone = [];
+    change_products(function ($list) use ($ids, $fn, &$was, &$gone) {
+        $out = [];
+        foreach ($list as $p) {
+            $new = in_array($p['id'], $ids, true) ? $fn($p) : $p;
+            if ($new != $p) $was[] = $p; // порядок полей не важен
+            if ($new !== null) $out[] = $new;
+        }
+        if (!$was) return $list;
+        $before = undo_list();
+        if (!file_put_contents(DATA . '/nazad.json', json_encode($was, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR))) throw new RuntimeException('Не удалось записать в папку data');
+        // Фото того, что удалили в прошлый раз: вернуть его уже нельзя
+        $gone = array_diff(array_column($before, 'photo'), array_column($list, 'photo'));
+        return $out;
+    });
+    array_map('drop_photo', $gone);
+    return count($was);
+}
+
+/** Возвращает удалённые товары на место, а у остальных прежние цену и наличие. */
+function undo(): int
+{
+    $n = 0;
+    change_products(function ($list) use (&$n) {
+        foreach (undo_list() as $old) {
+            $i = find_product($list, $old['id']);
+            if ($i === null) $list[] = $old;
+            else $list[$i] = ['price' => $old['price'], 'stock' => $old['stock']] + $list[$i];
+            $n++;
+        }
+        return $list;
+    });
+    @unlink(DATA . '/nazad.json');
+    return $n;
+}
+
+/** Цена после наценки в процентах, до ближайших 50 ₸. Ту же формулу показывает окно в assets/admin.js. */
+function new_price(int $price, int $pct): int
+{
+    return max(50, (int)round($price * (100 + $pct) / 5000) * 50);
+}
+
+function drop_photo(string $name): void
+{
+    if ($name !== '') @unlink(FOTO . '/' . basename($name));
+}
+
+/** Чего не хватает карточке, чтобы её охотнее открывали и находили в поиске. */
+function missing(array $p): array
+{
+    $m = ['фото' => $p['photo'], 'цену' => $p['price'], $p['sec'] === 'oil' ? 'допуски' : 'стандарт' => $p['spec'], 'описание' => $p['about'], 'казахский текст' => $p['about_kk']];
+    return array_keys(array_filter($m, function ($v) { return !$v; }));
+}
+
+/** Готовое описание на двух языках: только то, что следует из вязкости или класса. */
+function describe(array $p): array
+{
+    $n = SECTIONS[$p['sec']]['grades'][$p['grade']];
+    $name = trim("{$p['brand']} {$p['line']}");
+    $vol = litres($p['vol']);
+    [$ru, $kk] = $p['sec'] === 'oil' ? [
+        ($p['orig'] ? 'Оригинальное моторное масло' : 'Моторное масло') . " $name для двигателей Toyota и Lexus, которым завод рекомендует вязкость {$p['grade']}. Рассчитано на пуск в мороз до −$n °C. Объём $vol.",
+        "$name — " . ($p['orig'] ? 'түпнұсқа мотор майы' : 'мотор майы') . ". Зауыт {$p['grade']} тұтқырлығын ұсынатын Toyota және Lexus қозғалтқыштарына арналған. −$n °C аязда іске қосуға есептелген. Көлемі $vol.",
+    ] : [
+        ($p['orig'] ? 'Оригинальная тормозная жидкость' : 'Тормозная жидкость') . " $name класса {$p['grade']} для Toyota и Lexus. Свежая закипает не раньше $n °C. Объём $vol.",
+        "$name — Toyota және Lexus үшін {$p['grade']} класты " . ($p['orig'] ? 'түпнұсқа тежегіш сұйықтығы' : 'тежегіш сұйықтығы') . ". Жаңасы кемінде $n °C-та қайнайды. Көлемі $vol.",
+    ];
+    return ['about' => "$ru Подойдёт ли вашей машине, проверим по VIN.", 'about_kk' => "$kk Көлігіңізге сай келетінін VIN бойынша тексереміз."];
+}
+
 /** Цена из поля: «12 500» → 12500, пусто → null (по запросу), ерунда → false. */
 function parse_price(string $s)
 {

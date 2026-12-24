@@ -1,6 +1,7 @@
 <?php
 // Проверка lib/tovary.php: php tools/test_tovary.php
 define('DATA', sys_get_temp_dir() . '/std-test-' . getmypid());
+define('FOTO', DATA);
 require dirname(__DIR__) . '/lib/tovary.php';
 
 function same($got, $want, string $what): void
@@ -37,6 +38,31 @@ same([find_product($a, 'toyota-0w-20-0-946l-2'), find_product($a, 'toyota-0w-20-
 
 change_products(function ($l) use ($p) { return put_product([], '', $p, null); });
 same(products()[0]['vol'], 0.946, 'запись и чтение');
+
+// Несколько товаров сразу и отмена
+change_products(function () use ($p) {
+    $l = put_product([], '', ['vol' => 4.0, 'price' => 12500] + $p, 'a.jpg');
+    return put_product($l, '', ['vol' => 1.0, 'price' => null] + $p, 'b.jpg');
+});
+touch(DATA . '/a.jpg');
+touch(DATA . '/b.jpg');
+$ids = array_column(products(), 'id');
+same(array_map(function ($x) { return new_price($x[0], $x[1]); }, [[12500, 5], [3900, -10], [100, -50], [9990, 1]]), [13150, 3500, 50, 10100], 'наценка до 50 ₸');
+$start = products();
+$up = function ($p) { return ['price' => $p['price'] ? new_price($p['price'], 10) : null] + $p; };
+same([change_many($ids, $up), array_column(products(), 'price')], [1, [13750, null]], 'наценка не трогает «По запросу»');
+same([undo(), products() == $start, undo()], [1, true, 0], 'отмена наценки, второй раз отменять нечего');
+same([change_many(['net'], function () { return null; }), change_many([$ids[0]], function () { return null; })], [0, 1], 'удаление');
+same([count(products()), is_file(DATA . '/a.jpg')], [1, true], 'фото удалённого ждёт отмены');
+undo();
+same([array_column(products(), 'photo'), is_file(DATA . '/a.jpg')], [['b.jpg', 'a.jpg'], true], 'удалённый вернулся с фото');
+change_many([$ids[0]], function () { return null; });
+change_many([$ids[1]], function ($p) { return ['stock' => false] + $p; });
+same([is_file(DATA . '/a.jpg'), is_file(DATA . '/b.jpg')], [false, true], 'после следующего действия фото удалённого убрано, чужое цело');
+same(missing(['about' => 'x', 'price' => null, 'photo' => ''] + $p), ['фото', 'цену', 'допуски', 'казахский текст'], 'чего не хватает');
+$d = describe(['sec' => 'brake', 'grade' => 'DOT 4', 'vol' => 0.5] + $p);
+same([strpos($d['about'], '230 °C') > 0, strpos($d['about_kk'], '0,5 л') > 0], [true, true], 'готовое описание');
+
 file_put_contents(DATA . '/tovary.json', '{обрыв');
 $thrown = false;
 try { change_products(function ($l) { return []; }); } catch (RuntimeException $x) { $thrown = true; }

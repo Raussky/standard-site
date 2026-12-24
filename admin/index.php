@@ -32,7 +32,7 @@ function json(array $a, int $code = 200): void
 
 $sec = isset(SECTIONS[str_in($_GET, 'r')]) ? $_GET['r'] : 'oil';
 $a = post('a');
-$ajax = $a === 'quick' || $a === 'preview';
+$ajax = in_array($a, ['quick', 'preview', 'text'], true);
 $err = [];
 $fatal = '';
 $form = null;
@@ -129,6 +129,10 @@ try {
             $p['grade'] = $p['grade'] ?: '—';
             $p['brand'] = $p['brand'] ?: 'Бренд';
             exit(card($p));
+        } elseif ($a === 'text') {
+            [$p, $err] = check_product($_POST);
+            if (isset($err['grade']) || isset($err['brand']) || isset($err['vol'])) json(['error' => 'Сначала заполните бренд, ' . mb_strtolower(SECTIONS[$p['sec']]['gradeName']) . ' и объём'], 422);
+            json(describe($p));
         } elseif ($a === 'quick') {
             $price = parse_price(post('price'));
             if ($price === false) json(['error' => 'Цена только цифрами'], 422);
@@ -141,15 +145,19 @@ try {
             });
             json($found ? ['ok' => 1] : ['error' => 'Этот товар уже удалён'], $found ? 200 : 404);
         } elseif ($a === 'delete') {
-            $photo = '';
-            change_products(function ($list) use ($id, &$photo) {
-                $i = find_product($list, $id);
-                if ($i !== null) $photo = $list[$i]['photo'];
-                unset($list[$i ?? -1]);
-                return $list;
-            });
-            drop_photo($photo);
+            $i = find_product($list = products(), $id);
+            change_many([$i === null ? '' : $list[$i]['id']], function () { return null; });
             go("r=$sec&m=del");
+        } elseif (in_array($a, ['many-yes', 'many-no', 'many-del', 'many-price'], true)) {
+            $pct = filter_var(post('pct'), FILTER_VALIDATE_INT, ['options' => ['min_range' => -50, 'max_range' => 100]]);
+            $n = $a === 'many-price' && !$pct ? 0 : change_many(array_filter((array)($_POST['ids'] ?? []), 'is_string'), function ($p) use ($a, $pct) {
+                if ($a === 'many-del') return null;
+                if ($a !== 'many-price') return ['stock' => $a === 'many-yes'] + $p;
+                return ['price' => $p['price'] ? new_price($p['price'], $pct) : null] + $p;
+            });
+            go("r=$sec&m=" . ($n ? ($a === 'many-del' ? 'del' : 'many') . "&n=$n" : 'same'));
+        } elseif ($a === 'undo') {
+            go("r=$sec&m=" . (undo() ? 'undo' : 'same'));
         } elseif ($a === 'save' || $a === 'more') {
             [$p, $err] = check_product($_POST);
             $photo = '';
