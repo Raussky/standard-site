@@ -7,7 +7,7 @@
 
 Как работает: шаблон переезжает в атрибут data-tpl-<имя> (для текста — data-tpl-text),
 а в сам атрибут или текст пишется значение для состояния по умолчанию:
-русский язык, тёмная тема, марка и модель из data-brand / data-model страницы.
+язык из <html lang>, тёмная тема, марка и модель из data-brand / data-model страницы.
 app.js при загрузке берёт шаблоны из data-tpl-* и дальше обновляет всё как раньше.
 
 Скрипт идемпотентный: повторный запуск пересчитывает значения из data-tpl-*.
@@ -40,47 +40,51 @@ def pad(n):
     return f'{n:02d}'
 
 
-def values(brand, model):
-    """Повторяет values() из app.js для состояния по умолчанию (RU, тёмная тема, ничего не введено)."""
-    hello = 'Здравствуйте! '
+def values(brand, model, kk=False):
+    """Повторяет values() из app.js для состояния по умолчанию (тёмная тема, ничего не введено)."""
+    def L(ru, kz):
+        return kz if kk else ru
+    hello = L('Здравствуйте! ', 'Сәлеметсіз бе! ')
     car = ' '.join(x for x in [brand, model] if x)
-    msg = '\n'.join([hello + 'Нужна деталь.', 'Авто: ' + car])
+    msg = '\n'.join([hello + L('Нужна деталь.', 'Бөлшек керек.'), L('Авто: ', 'Көлік: ') + car])
     cats = [{
         'n': pad(i + 1),
-        'name': g[0],
-        'ex': g[2],
-        'href': wa(hello + 'Интересует группа: ' + g[0] + '. Авто: ' + (car if model else '')),
+        'name': L(g[0], g[1]),
+        'ex': L(g[2], g[3]),
+        'href': wa(hello + L('Интересует группа: ', 'Мына топ керек: ') + L(g[0], g[1]) + L('. Авто: ', '. Көлік: ') + (car if model else '')),
         'cls': '',
     } for i, g in enumerate(GROUPS)]
 
     def kind(name):
-        return wa(hello + 'Интересует ' + name + '. Авто: ' + (car if model else ''))
+        return wa(hello + L('Интересует ', 'Маған керегі: ') + name + L('. Авто: ', '. Көлік: ') + (car if model else ''))
 
     V = {
-        'themeCls': '', 'langCls': '', 'oils': '/motornoe-maslo/', 'brake': '/tormoznaya-zhidkost/',
-        'isDark': True, 'isLight': False, 'isRu': True, 'isKk': False,
-        'ruCls': 'on', 'kkCls': '',
+        'themeCls': '', 'langCls': L('', 'kk'),
+        'oils': L('/motornoe-maslo/', '/kk/motornoe-maslo/'), 'brake': L('/tormoznaya-zhidkost/', '/kk/tormoznaya-zhidkost/'),
+        'isDark': True, 'isLight': False,
         'a11y': {
-            'nav': 'Разделы сайта', 'menu': 'Меню', 'lang': 'Язык', 'theme': 'Включить светлую тему',
-            'models': 'Модели, на которые подбираем запчасти',
-            'scene': 'Белая Toyota Camry едет по трассе в степи на закате',
-            'map': 'Магазин Standard на карте 2ГИС',
+            'nav': L('Разделы сайта', 'Сайт бөлімдері'), 'menu': L('Меню', 'Мәзір'), 'lang': L('Язык', 'Тіл'),
+            'theme': L('Включить светлую тему', 'Ашық тақырыпты қосу'),
+            'models': L('Модели, на которые подбираем запчасти', 'Бөлшек таңдайтын модельдер'),
+            'scene': L('Белая Toyota Camry едет по трассе в степи на закате', 'Ақ Toyota Camry кешкі далада тас жолмен келе жатыр'),
+            'map': L('Магазин Standard на карте 2ГИС', 'Standard дүкені 2ГИС картасында'),
         },
         # Время меняется, поэтому в HTML пишем нейтральный текст, точный статус ставит app.js
         'openCls': '',
-        'statusText': 'Ежедневно с 09:00 до 18:00',
+        'statusText': L('Ежедневно с 09:00 до 18:00', 'Күн сайын 09:00-ден 18:00-ге дейін'),
         'today': '',
-        'ph': {'model': 'Land Cruiser 200, 2015', 'part': 'Например, передние колодки'},
+        'ph': {'model': 'Land Cruiser 200, 2015', 'part': L('Например, передние колодки', 'Мысалы, алдыңғы колодкалар')},
         'model': model, 'vin': '', 'part': '',
-        'vinLen': 0, 'vinHint': '17 знаков, без букв I, O и Q', 'vinCls': '',
+        'vinLen': 0, 'vinHint': L('17 знаков, без букв I, O и Q', '17 таңба, I, O және Q әріптерінсіз'), 'vinCls': '',
         'isToyota': brand == 'Toyota', 'isLexus': brand == 'Lexus',
         'toyotaCls': 'on' if brand == 'Toyota' else '', 'lexusCls': 'on' if brand == 'Lexus' else '',
         'msg': msg,
         'waHref': wa(msg),
-        'waHello': wa(hello + ('Нужна деталь на ' + brand + ' ' + model + '.' if model
-                               else 'Нужна деталь на Toyota / Lexus.')),
-        'capNum': '01–07', 'capName': 'Выберите узел на автомобиле', 'xr': '',
-        'kindHref': {'o': kind('оригинал'), 'a': kind('аналог'), 'z': kind('деталь под заказ')},
+        'waHello': wa(hello + (L('Нужна деталь на ', 'Мына көлікке бөлшек керек: ') + brand + ' ' + model + '.' if model
+                               else L('Нужна деталь на Toyota / Lexus.', 'Toyota / Lexus көлігіне бөлшек керек.'))),
+        'capNum': '01–07', 'capName': L('Выберите узел на автомобиле', 'Көліктен торапты таңдаңыз'), 'xr': '',
+        'kindHref': {'o': kind(L('оригинал', 'түпнұсқа')), 'a': kind(L('аналог', 'аналог')),
+                     'z': kind(L('деталь под заказ', 'тапсырыспен бөлшек'))},
         'hs': {},
     }
     for i, c in enumerate(cats):
@@ -185,7 +189,7 @@ def html_files():
 def check_texts():
     """Русские тексты из values() должны дословно быть в app.js, иначе бот и посетитель увидят разное."""
     import inspect
-    own = {'Ежедневно с 09:00 до 18:00'}  # есть только в HTML без JS
+    own = {'Ежедневно с 09:00 до 18:00', 'Күн сайын 09:00-ден 18:00-ге дейін'}  # есть только в HTML без JS
     src = inspect.getsource(values)
     stale = [t for t in re.findall(r"'([^'\n]*[А-Яа-яЁё][^'\n]*)'", src) if t not in _app and t not in own]
     assert not stale, f'тексты в tools/prerender.py разошлись с app.js, поправьте values(): {stale}'
@@ -199,7 +203,7 @@ def main():
         if '{{' not in s:
             continue
         brand, model = page_preset(s)
-        out = prerender(s, values(brand, model))
+        out = prerender(s, values(brand, model, '<html lang="kk"' in s))
         if out != s:
             open(p, 'w', encoding='utf-8').write(out)
             n += 1

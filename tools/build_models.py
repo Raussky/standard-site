@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Генерирует посадочные страницы «Запчасти <модель> в Актау» и sitemap.xml.
+"""Собирает главную (/ и /kk/) из glavnaya.html, посадочные страницы «Запчасти <модель> в Актау» на русском и казахском (/kk/...) и sitemap.xml.
 
 Запуск из корня сайта: python3 tools/build_models.py
-Править тексты и поколения нужно здесь, в MODELS, а не в готовых HTML: они перезаписываются.
+Править тексты и поколения нужно здесь, в MODELS, а казахские тексты в kk.py, но не в готовых HTML: они перезаписываются.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -15,6 +16,7 @@ from urllib.parse import quote
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prerender  # noqa: E402
+from kk import KK, PARTS_KK  # noqa: E402
 
 SITE = 'https://stdparts.kz'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -331,9 +333,89 @@ PARTS = [
                 'Щётки стеклоочистителя']),
 ]
 
+# Магазин для поисковиков: адрес, часы и телефон в карточке компании
+STORE = json.loads('''{
+  "@type": "AutoPartsStore",
+  "@id": "https://stdparts.kz/#store",
+  "name": "Standard",
+  "alternateName": "Стандарт",
+  "currenciesAccepted": "KZT",
+  "url": "https://stdparts.kz/",
+  "image": "https://stdparts.kz/assets/og.jpg",
+  "telephone": "+77756107077",
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 43.644424,
+    "longitude": 51.178673
+  },
+  "hasMap": "https://2gis.kz/aktau/firm/70000001050197102",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "21-й микрорайон, 2/1, рынок Алем-Т, 1 этаж",
+    "addressLocality": "Актау",
+    "addressRegion": "Мангистауская область",
+    "addressCountry": "KZ"
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "opens": "09:00",
+    "closes": "18:00"
+  },
+  "areaServed": "Актау",
+  "brand": [
+    {
+      "@type": "Brand",
+      "name": "Toyota"
+    },
+    {
+      "@type": "Brand",
+      "name": "Lexus"
+    }
+  ],
+  "sameAs": [
+    "https://instagram.com/standard.aktau",
+    "https://2gis.kz/aktau/firm/70000001050197102"
+  ]
+}''')
+
+# Буквы Қ, Ө, Ә лежат в отдельном файле шрифта: без этого заголовок на миг показывается чужим шрифтом
+KK_FONT = ('<link rel="preload" href="/assets/fonts/fira-sans-extra-condensed-800-cyrillic-ext.woff2" '
+           'as="font" type="font/woff2" crossorigin>\n')
+
 ARROW = ('<svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
          'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
          '<path d="M5 12h14M13 6l6 6-6 6"></path></svg>')
+
+
+LANG = 'ru'  # main() собирает страницы сначала на русском, потом на казахском
+
+
+def t(ru, kk):
+    return kk if LANG == 'kk' else ru
+
+
+def local(m):
+    """Модель с текстами текущего языка. Названия поколений и моторов переводим заменой слов."""
+    if LANG == 'ru':
+        return m
+    def tr(s):
+        return s.replace(' и ', ' және ').replace('н. в.', 'қазір')
+    return {**m, 'aka': tr(m['aka']), 'sub': tr(m['sub']),
+            'gens': [(tr(n), code, tr(years), [tr(e) for e in eng]) for n, code, years, eng in m['gens']],
+            **KK[m['slug']]}
+
+
+def path(m, lang=None):
+    return ('/kk/' if (lang or LANG) == 'kk' else '/') + m['slug'] + '/'
 
 
 def name(m):
@@ -352,14 +434,26 @@ def gen_cards(m):
             f'<li class="gen"><span class="hole" aria-hidden="true"></span>'
             f'<span class="gen-y m">{escape(years)}</span>'
             f'<h3 class="gen-n d">{escape(local)}</h3>'
-            f'<span class="gen-c m">Кузов {escape(code)}</span>'
-            f'<ul class="gen-e m" aria-label="Двигатели">{eng}</ul></li>')
+            f'<span class="gen-c m">{t("Кузов " + escape(code), escape(code) + " шанағы")}</span>'
+            f'<ul class="gen-e m" aria-label="{t("Двигатели", "Қозғалтқыштар")}">{eng}</ul></li>')
     return '\n          '.join(out)
 
 
 def faqs(m):
     n = name(m)
     own = m['faq'] if isinstance(m['faq'], list) else [m['faq']]
+    if LANG == 'kk':
+        return own + [
+            ('Модельді білсем, VIN не үшін керек?',
+             f'Әр жылғы {m["ru"]} көліктерінің моторы мен комплектациясы әртүрлі, сондықтан бір бөлшектің бірнеше '
+             'каталог нөмірі болуы мүмкін. VIN бойынша дәл сіздің көлігіңізге сай нөмірді табамыз.'),
+            (f'{m["ru"]} бөлшектері қоймада бар ма?',
+             'Бөлшектердің бір бөлігі дүкенде бар, қалғанын тапсырыспен әкелеміз. Дәл қазір не бар екенін WhatsApp-та '
+             'айтамыз, тапсырыстың бағасы мен мерзімін төлемге дейін хабарлаймыз.'),
+            ('Бүгін алып кетуге немесе жеткізуге тапсырыс беруге бола ма?',
+             'Алем-Т базарындағы дүкеннен алып кетуге болады: 21 ш/а, 2/1, бірінші қабат, 09:00-ден 18:00-ге дейін. '
+             'Ақтау бойынша жеткізіп береміз.'),
+        ]
     return own + [
         (f'Зачем нужен VIN, если я знаю модель?',
          f'У {m["ru"]} разных лет разные моторы и комплектации, и одна и та же деталь может иметь несколько '
@@ -375,31 +469,33 @@ def faqs(m):
 def catalog(m):
     car = name(m)
     groups = []
-    for group, parts in PARTS:
+    for group, parts in t(PARTS, PARTS_KK):
         items = ''.join(
-            f'<li><a href="{WA}?text={quote(f"Здравствуйте! Нужна деталь: {p.lower()}. Авто: {car}")}" '
+            f'<li><a href="{WA}?text={quote(t("Здравствуйте! Нужна деталь: ", "Сәлеметсіз бе! Бөлшек керек: ") + p.lower() + t(". Авто: ", ". Көлік: ") + car)}" '
             f'target="_blank" rel="noopener nofollow">{escape(p)}</a></li>' for p in parts)
         groups.append(f'<div class="cat-g"><h3 class="d">{escape(group)}</h3><ul>{items}</ul></div>')
     return '\n        '.join(groups)
 
 
-def other_links(m):
+def other_links(m=None):
     return '\n        '.join(
-        f'<a class="mcard" href="/{o["slug"]}/"><span class="mcard-n d">{escape(o["short"])}</span>'
+        f'<a class="mcard" href="{path(o)}"><span class="mcard-n d">{escape(o["short"])}</span>'
         f'<span class="mcard-g">{escape(o["sub"])}</span></a>'
-        for o in MODELS if o is not m)
+        for o in map(local, MODELS) if not m or o['slug'] != m['slug'])
 
 
 def page(m):
     n = name(m)
-    url = f"{SITE}/{m['slug']}/"
-    title = f'Запчасти {n} ({m["ru"]}) в Актау | Standard'
-    desc = f'Запчасти на {m["aka"]} в Актау: оригинал, аналоги и под заказ. Подбор по VIN в WhatsApp. Рынок Алем-Т, 21 мкр.'
+    url = SITE + path(m)
+    title = titled(t(f'Запчасти {n} ({m["ru"]}) в Актау', f'Ақтауда {n} ({m["ru"]}) бөлшектері'))
+    head = t(f'Запчасти {n} в Актау', f'Ақтауда {n} бөлшектері')
+    desc = t(f'Запчасти на {m["aka"]} в Актау: оригинал, аналоги и под заказ. Подбор по VIN в WhatsApp. Рынок Алем-Т, 21 мкр.',
+             f'{m["aka"]}: Ақтауда қосалқы бөлшектер, түпнұсқа және аналог. WhatsApp-та VIN бойынша таңдау. Алем-Т базары, 21 ш/а.')
     fq = faqs(m)
     ld = [
         {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': 'Standard', 'item': SITE + '/'},
-            {'@type': 'ListItem', 'position': 2, 'name': f'Запчасти {n}', 'item': url}]},
+            {'@type': 'ListItem', 'position': 1, 'name': 'Standard', 'item': SITE + t('/', '/kk/')},
+            {'@type': 'ListItem', 'position': 2, 'name': t(f'Запчасти {n}', f'{n} бөлшектері'), 'item': url}]},
         {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': url,
          'about': {'@type': 'Car', 'brand': {'@type': 'Brand', 'name': m['brand']}, 'model': m['model']},
          'provider': {'@id': SITE + '/#store'}},
@@ -410,43 +506,47 @@ def page(m):
         f'<details class="faq-i"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q, a in fq)
 
     return f'''<!doctype html>
-<html lang="ru">
+<html lang="{LANG}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
-<link rel="canonical" href="{url}">
+{alternates(path(m, 'ru'), path(m, 'kk'))}
 {''.join(jsonld(x) for x in ld)}
 <meta name="theme-color" content="#121518">
 <link rel="icon" type="image/png" href="/assets/icon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Запчасти {escape(n)} в Актау">
+<meta property="og:locale" content="{t('ru_RU', 'kk_KZ')}">
+<meta property="og:title" content="{escape(head)}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/fira-sans-extra-condensed-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/fira-sans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=7">
+{KK_FONT if LANG == "kk" else ""}<link rel="preload" href="/assets/fonts/fira-sans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=8">
 </head>
 <body>
 <!-- Сгенерировано tools/build_models.py. Правки вносите в скрипт. -->
-<div id="top" class="page {{{{themeCls}}}}" data-brand="{m['brand']}" data-model="{escape(m['model'])}">
+<div id="top" class="page {{{{themeCls}}}} {{{{langCls}}}}" data-brand="{m['brand']}" data-model="{escape(m['model'])}">
 
   <header class="hd">
     <div class="wrap hd-in">
-      <a href="/" class="logo d" aria-label="Standard, на главную">Standard<i aria-hidden="true"></i></a>
-      <nav class="nav" id="nav" aria-label="Разделы сайта">
-        <a href="#detali-modeli">Запчасти</a>
-        <a href="/#modeli">Модели</a>
-        <a href="/motornoe-maslo/">Масла</a>
-        <a href="#voprosy">Вопросы</a>
-        <a href="#kontakty">Контакты</a>
+      <a href="{t('/', '/kk/')}" class="logo d" aria-label="{t('Standard, на главную', 'Standard, басты бетке')}">Standard<i aria-hidden="true"></i></a>
+      <nav class="nav" id="nav" aria-label="{{{{a11y.nav}}}}">
+        <a href="#detali-modeli">{t('Запчасти', 'Бөлшектер')}</a>
+        <a href="{t('/', '/kk/')}#modeli">{t('Модели', 'Модельдер')}</a>
+        <a href="{{{{oils}}}}">{t('Масла', 'Майлар')}</a>
+        <a href="#voprosy">{t('Вопросы', 'Сұрақтар')}</a>
+        <a href="#kontakty">{t('Контакты', 'Байланыс')}</a>
+        <button type="button" class="nav-t">{{{{a11y.theme}}}}</button>
       </nav>
       <div class="tools">
+        <div class="seg" role="group" aria-label="{{{{a11y.lang}}}}">
+{lang_links(path(m, 'ru'), path(m, 'kk'))}
+        </div>
         <button type="button" class="ico" aria-label="{{{{a11y.theme}}}}">
           <span class="sx" data-if="isDark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></span>
           <span class="sx" data-if="isLight"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></span>
@@ -456,7 +556,7 @@ def page(m):
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19L4 20z"></path></svg>
           <span>WhatsApp</span>
         </a>
-        <button type="button" class="ico menu" aria-expanded="false" aria-controls="nav" aria-label="Меню">
+        <button type="button" class="ico menu" aria-expanded="false" aria-controls="nav" aria-label="{{{{a11y.menu}}}}">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
         </button>
       </div>
@@ -467,14 +567,14 @@ def page(m):
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-l">
-        <nav class="crumbs m" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">{escape(n)}</span></nav>
-        <h1 class="mh d">Запчасти {escape(n)} в&nbsp;Актау<span class="sq" aria-hidden="true"></span></h1>
+        <nav class="crumbs m" aria-label="Навигация"><a href="{t('/', '/kk/')}">{t('Главная', 'Басты бет')}</a><span aria-hidden="true">/</span><span aria-current="page">{escape(n)}</span></nav>
+        <h1 class="mh d">{t(f'Запчасти {escape(n)} в&nbsp;Актау', escape(head))}<span class="sq" aria-hidden="true"></span></h1>
         <p class="aka m">{escape(m['aka'])}</p>
         <p class="lead">{escape(m['intro'])}</p>
         <div class="facts">
-          <a class="fact" href="https://2gis.kz/aktau/firm/70000001050197102" target="_blank" rel="noopener"><span class="d">5.0</span><span>оценка в 2ГИС</span></a>
-          <div class="fact"><span class="d">09–18</span><span>время работы</span></div>
-          <div class="fact"><span class="d">VIN</span><span>подбор по номеру кузова</span></div>
+          <a class="fact" href="https://2gis.kz/aktau/firm/70000001050197102" target="_blank" rel="noopener"><span class="d">5.0</span><span>{t('оценка в 2ГИС', '2ГИС-тегі баға')}</span></a>
+          <div class="fact"><span class="d">09–18</span><span>{t('время работы', 'жұмыс уақыты')}</span></div>
+          <div class="fact"><span class="d">VIN</span><span>{t('подбор по номеру кузова', 'шанақ нөмірі бойынша таңдау')}</span></div>
         </div>
       </div>
 
@@ -482,7 +582,7 @@ def page(m):
         <div class="tag {{{{vinCls}}}}">
           <div class="hole" aria-hidden="true"></div>
           <div class="tag-h m"><span>STANDARD / AKTAU</span><span>{{{{today}}}}</span></div>
-          <h2 class="tag-t d">Заявка на {escape(m['short'])}</h2>
+          <h2 class="tag-t d">{t('Заявка на ' + escape(m['short']), escape(m['short']) + ' үшін өтінім')}</h2>
           <div class="fld">
             <span class="lab" id="lab-brand">Марка</span>
             <div class="bseg" role="group" aria-labelledby="lab-brand">
@@ -491,26 +591,26 @@ def page(m):
             </div>
           </div>
           <div class="fld">
-            <label for="f-model">Модель и год</label>
+            <label for="f-model">{t('Модель и год', 'Модель және жылы')}</label>
             <input id="f-model" type="text" autocomplete="off" placeholder="{escape(m['gens'][-1][0])}, 2018" value="{{{{model}}}}">
           </div>
           <div class="fld vinf">
             <label for="f-vin">VIN-код</label>
             <input id="f-vin" class="vin" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="JTM•••••••••••••••" value="{{{{vin}}}}" aria-describedby="f-vin-hint">
             <div class="flap" aria-hidden="true"></div>
-            <span class="okst d" aria-hidden="true">Принято</span>
+            <span class="okst d" aria-hidden="true">{t('Принято', 'Қабылданды')}</span>
             <div id="f-vin-hint" class="hint {{{{vinCls}}}}"><span>{{{{vinHint}}}}</span><span class="m">{{{{vinLen}}}}/17</span></div>
           </div>
           <div class="fld">
-            <label for="f-part">Какая деталь нужна</label>
+            <label for="f-part">{t('Какая деталь нужна', 'Қандай бөлшек керек')}</label>
             <input id="f-part" type="text" autocomplete="off" placeholder="{{{{ph.part}}}}" value="{{{{part}}}}">
           </div>
           <div class="fld">
-            <span class="lab">Сообщение</span>
+            <span class="lab">{t('Сообщение', 'Хабарлама')}</span>
             <div class="msg m" aria-live="polite">{{{{msg}}}}</div>
           </div>
-          <a class="btn btn-p" href="{{{{waHref}}}}" target="_blank" rel="noopener">Отправить в WhatsApp {ARROW}</a>
-          <p class="note">Откроется WhatsApp с этим текстом. Отправляете вы сами, номер магазина: +7 775 610 70 77.</p>
+          <a class="btn btn-p" href="{{{{waHref}}}}" target="_blank" rel="noopener">{t('Отправить в WhatsApp', 'WhatsApp-қа жіберу')} {ARROW}</a>
+          <p class="note">{t('Откроется WhatsApp с этим текстом. Отправляете вы сами, номер магазина: +7 775 610 70 77.', 'Осы мәтінмен WhatsApp ашылады. Хабарламаны өзіңіз жібересіз, дүкен нөмірі: +7 775 610 70 77.')}</p>
           <div class="bar" aria-hidden="true"></div>
         </div>
       </div>
@@ -520,8 +620,8 @@ def page(m):
   <section class="sec alt" id="pokoleniya">
     <div class="wrap">
       <div class="sh">
-        <h2 class="h2 d">Какие {escape(m['short'])} знаем</h2>
-        <p>Поколения и моторы, на которые подбираем детали. Не нашли свой год или двигатель — напишите, проверим по VIN.</p>
+        <h2 class="h2 d">{t('Какие ' + escape(m['short']) + ' знаем', 'Біз білетін ' + escape(m['short']) + ' буындары')}</h2>
+        <p>{t('Поколения и моторы, на которые подбираем детали. Не нашли свой год или двигатель — напишите, проверим по VIN.', 'Бөлшек таңдайтын буындар мен моторлар. Өз жылыңызды немесе моторыңызды таппасаңыз, жазыңыз, VIN бойынша тексереміз.')}</p>
       </div>
       <ul class="gens">
           {gen_cards(m)}
@@ -532,8 +632,8 @@ def page(m):
   <section class="sec" id="detali-modeli">
     <div class="wrap">
       <div class="sh">
-        <h2 class="h2 d">Детали на {escape(m['short'])}</h2>
-        <p>{escape(m['often'])} Нажмите на деталь, и в WhatsApp откроется запрос на {escape(n)}.</p>
+        <h2 class="h2 d">{t('Детали на ' + escape(m['short']), escape(m['short']) + ' бөлшектері')}</h2>
+        <p>{escape(m['often'])} {t('Нажмите на деталь, и в WhatsApp откроется запрос на ' + escape(n) + '.', 'Бөлшекті бассаңыз, WhatsApp-та ' + escape(n) + ' үшін сұрау ашылады.')}</p>
       </div>
       <div class="cat">
         {catalog(m)}
@@ -543,7 +643,7 @@ def page(m):
 
   <section class="sec alt" id="voprosy">
     <div class="wrap faq">
-      <h2 class="h2 d">Вопросы про {escape(m['short'])}</h2>
+      <h2 class="h2 d">{t('Вопросы про ' + escape(m['short']), escape(m['short']) + ' туралы сұрақтар')}</h2>
       <div class="faq-l">
         {faq_html}
       </div>
@@ -552,33 +652,33 @@ def page(m):
 
   <section class="sec" id="kontakty">
     <div class="wrap">
-      <p class="addr d">21 мкр, 2/1. Рынок Алем-Т, 1 этаж</p>
+      <p class="addr d">{t('21 мкр, 2/1. Рынок Алем-Т, 1 этаж', '21 ш/а, 2/1. Алем-Т базары, 1-қабат')}</p>
       <div class="info">
         <div class="cell">
-          <span class="k">Время работы</span>
+          <span class="k">{t('Время работы', 'Жұмыс уақыты')}</span>
           <span class="v m">09:00 – 18:00</span>
           <span class="status m"><span class="dot {{{{openCls}}}}" aria-hidden="true"></span><b>{{{{statusText}}}}</b></span>
         </div>
         <div class="cell">
           <span class="k">Телефон</span>
           <a class="v m" href="tel:+77756107077">+7 775 610 70 77</a>
-          <a class="lnk" href="{{{{waHello}}}}" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          <a class="lnk" href="{{{{waHello}}}}" target="_blank" rel="noopener">{t('Написать в WhatsApp', 'WhatsApp-қа жазу')}</a>
         </div>
         <div class="cell">
-          <span class="k">Как доехать</span>
-          <span class="v">Актау, 21-й микрорайон, 2/1</span>
-          <a class="lnk" href="https://2gis.kz/aktau/firm/70000001050197102" target="_blank" rel="noopener">Открыть карту в 2ГИС</a>
+          <span class="k">{t('Как доехать', 'Қалай жетуге болады')}</span>
+          <span class="v">{t('Актау, 21-й микрорайон, 2/1', 'Ақтау, 21-шағын аудан, 2/1')}</span>
+          <a class="lnk" href="https://2gis.kz/aktau/firm/70000001050197102" target="_blank" rel="noopener">{t('Открыть карту в 2ГИС', 'Картаны 2ГИС-те ашу')}</a>
         </div>
       </div>
       <div class="cta" style="margin-top: 40px">
-        <a class="btn btn-p" href="#podbor">Подобрать деталь на {escape(m['short'])} {ARROW}</a>
+        <a class="btn btn-p" href="#podbor">{t('Подобрать деталь на ' + escape(m['short']), escape(m['short']) + ' үшін бөлшек таңдау')} {ARROW}</a>
       </div>
     </div>
   </section>
 
   <section class="sec alt" id="drugie">
     <div class="wrap">
-      <h2 class="h2 d">Другие модели</h2>
+      <h2 class="h2 d">{t('Другие модели', 'Басқа модельдер')}</h2>
       <div class="mlist">
         {other_links(m)}
       </div>
@@ -587,25 +687,83 @@ def page(m):
 
   <footer class="ft">
     <div class="wrap ft-in">
-      <span>© 2026 Standard. Автозапчасти Toyota и Lexus, Актау.</span>
-      <span>ИП Мамыров Д · <a href="/privacy/" style="color:inherit">Политика конфиденциальности</a></span>
-      <span>Toyota и Lexus — товарные знаки их правообладателей.</span>
+      <span>{t('© 2026 Standard. Автозапчасти Toyota и Lexus, Актау.', '© 2026 Standard. Toyota мен Lexus қосалқы бөлшектері, Ақтау.')}</span>
+      <span>{t('ИП Мамыров Д', 'ЖК Мамыров Д')} · <a href="/privacy/" style="color:inherit">{t('Политика конфиденциальности', 'Құпиялылық саясаты (орыс тілінде)')}</a></span>
+      <span>{t('Toyota и Lexus — товарные знаки их правообладателей.', 'Toyota және Lexus — өз иелерінің тауар белгілері.')}</span>
     </div>
   </footer>
 
 </div>
-<script src="/app.js?v=8"></script>
+<script src="/app.js?v=9"></script>
 </body>
 </html>
 '''
 
 
-def index_links():
-    """Блок ссылок для главной: печатается, чтобы вставить в index.html между маркерами."""
-    return '\n'.join(
-        f'        <a class="mcard" href="/{m["slug"]}/"><span class="mcard-n d">{escape(m["short"])}</span>'
-        f'<span class="mcard-g">{escape(m["sub"])}</span></a>'
-        for m in MODELS)
+def lang_links(ru, kk):
+    """Кнопки РУС и ҚАЗ: у каждого языка свой адрес, поэтому это ссылки."""
+    on = ' class="on" aria-current="true"'
+    return (f'          <a href="{ru}" hreflang="ru"{t(on, "")}>РУС</a>\n'
+            f'          <a href="{kk}" hreflang="kk"{t("", on)}>ҚАЗ</a>')
+
+
+def alternates(ru, kk):
+    return (f'<link rel="canonical" href="{SITE}{t(ru, kk)}">\n'
+            f'<link rel="alternate" hreflang="ru" href="{SITE}{ru}">\n'
+            f'<link rel="alternate" hreflang="kk" href="{SITE}{kk}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{SITE}{ru}">')
+
+
+def titled(s):
+    """Имя магазина дописываем, только если заголовок не обрежется в поиске."""
+    return s + ' | Standard' if len(s) <= 54 else s
+
+
+def only(html, drop):
+    """Оставляет в исходнике главной один язык: вырезает элементы с lang="<drop>" вместе с содержимым."""
+    while True:
+        m = re.search(rf'<(\w+)\b[^>]*\slang="{drop}"[^>]*>', html)
+        if not m:
+            return re.sub(r'(<(?!html)\w+\b[^>]*?)\slang="(?:ru|kk)"', r'\1', html)
+        depth = 1
+        for x in re.finditer(rf'<(/?){m[1]}\b[^>]*>', html[m.end():]):
+            depth += -1 if x[1] else 1
+            if not depth:
+                break
+        assert not depth, f'не закрыт тег: {m[0]}'
+        html = html[:m.start()] + html[m.end() + x.end():]
+
+
+def home():
+    title = t('Запчасти Toyota и Lexus в Актау: Камри, Прадо, Крузак', 'Ақтауда Toyota және Lexus қосалқы бөлшектері')
+    desc = t('Магазин автозапчастей Toyota и Lexus в Актау: Камри, Прадо, Крузак, Хайлюкс, RAV4, Лексус 570, РХ, ЕС. '
+             'Оригинал и аналоги, подбор по VIN в WhatsApp.',
+             'Ақтаудағы Toyota және Lexus автобөлшектер дүкені: Камри, Прадо, Крузак, Хайлюкс, RAV4, Лексус 570. '
+             'Түпнұсқа және аналог, WhatsApp-та VIN бойынша таңдау.')
+    store = {
+        '@context': 'https://schema.org', **STORE,
+        'description': t('Запчасти для Toyota и Lexus в Актау: оригинал, аналоги и под заказ. Подбор по VIN.',
+                         'Ақтауда Toyota және Lexus қосалқы бөлшектері: түпнұсқа, аналог және тапсырыспен. VIN бойынша таңдау.')}
+    # По WebSite Google подписывает сайт в выдаче
+    site = {'@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/',
+            'name': 'Standard', 'alternateName': ['Standard Актау', 'stdparts.kz'], 'inLanguage': ['ru', 'kk'],
+            'publisher': {'@id': SITE + '/#store'}}
+    head = f'''<title>{escape(titled(title))}</title>
+<meta name="description" content="{escape(desc)}">
+{alternates('/', '/kk/')}
+{jsonld(store)}{jsonld(site)}
+<meta property="og:locale" content="{t('ru_RU', 'kk_KZ')}">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{t('Мы любим и знаем Toyota и Lexus. Подберём деталь по VIN и ответим в WhatsApp.', 'Toyota мен Lexus-ты жақсы көреміз әрі білеміз. Бөлшекті VIN бойынша таңдап, WhatsApp-та жауап береміз.')}">
+<meta property="og:url" content="{SITE}{t('/', '/kk/')}">'''
+    s = open(os.path.join(ROOT, 'tools', 'glavnaya.html')).read()
+    for mark, text in [('<!-- head -->', head), ('<!-- lang -->', lang_links('/', '/kk/')), ('<!-- models -->', other_links())]:
+        assert s.count(mark) == 1, f'в glavnaya.html нет метки {mark}'
+        s = s.replace(mark, text)
+    if LANG == 'kk':
+        s = s.replace('<link rel="preload"', KK_FONT + '<link rel="preload"', 1)
+    s = re.sub(r'<!-- Исходник главной.*?-->', '<!-- Собрано из tools/glavnaya.html. Правки вносите туда. -->', s)
+    return only(s.replace('<html lang="ru">', f'<html lang="{LANG}">'), t('kk', 'ru'))
 
 
 def lastmod(path):
@@ -620,30 +778,25 @@ def lastmod(path):
 
 
 def main():
-    for m in MODELS:
-        d = os.path.join(ROOT, m['slug'])
-        os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, 'index.html'), 'w') as f:
-            f.write(page(m))
-
-    # Ссылки на главной держим в синхроне с MODELS
-    ip = os.path.join(ROOT, 'index.html')
-    s = open(ip).read()
-    a, b = '<!-- models:start -->', '<!-- models:end -->'
-    assert a in s and b in s, 'в index.html нет маркеров models:start/end'
-    s = s[:s.index(a) + len(a)] + '\n' + index_links() + '\n        ' + s[s.index(b):]
-    open(ip, 'w').write(s)
+    global LANG
+    assert [len(p) for _, p in PARTS] == [len(p) for _, p in PARTS_KK], 'списки деталей в PARTS и PARTS_KK разошлись'
+    pages = []
+    for LANG in ('ru', 'kk'):
+        for url, make in [(t('/', '/kk/'), home)] + [(path(m), lambda m=m: page(local(m))) for m in MODELS]:
+            f = os.path.join(ROOT, url.strip('/'), 'index.html')
+            os.makedirs(os.path.dirname(f), exist_ok=True)
+            with open(f, 'w') as out:
+                out.write(make())
+            pages.append((url, f))
 
     # Значения вместо {{…}} в HTML, чтобы бот видел настоящие ссылки и тексты без JS
     prerender.main()
 
-    pages = [(SITE + '/', ip)] + [
-        (f"{SITE}/{m['slug']}/", os.path.join(ROOT, m['slug'], 'index.html')) for m in MODELS]
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-        f.writelines(f'  <url><loc>{u}</loc><lastmod>{lastmod(p)}</lastmod></url>\n' for u, p in pages)
+        f.writelines(f'  <url><loc>{SITE}{u}</loc><lastmod>{lastmod(p)}</lastmod></url>\n' for u, p in pages)
         f.write('</urlset>\n')
-    print(f'{len(MODELS)} страниц, sitemap: {len(pages)} адресов')
+    print(f'главная и {len(MODELS)} моделей на двух языках, sitemap: {len(pages)} адресов')
 
 
 if __name__ == '__main__':

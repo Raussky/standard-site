@@ -41,13 +41,14 @@ $items = sort_products($bySec[$sec]);
 $name = sec_name($sec);
 $low = mb_strtolower($name);
 $site = 'https://stdparts.kz';
-$crumbs = [['Standard', '/'], [$name, sec_url($sec)]];
+$home = t('/', '/kk/');
+$crumbs = [['Standard', $home], [$name, sec_url($sec)]];
 
 if ($p) {
     $full = "$name " . good_name($p);
-    $title = t("$full в Актау: цена и наличие", "$full Ақтауда: бағасы және қоймада бары") . ' | Standard';
+    $title = t("$full в Актау, цена", "$full Ақтауда, бағасы");
     $kind = $p['orig'] ? t('Оригинал', 'Түпнұсқа') : 'Аналог';
-    $desc = t("$full в Актау: цена и наличие. ", "$full Ақтауда: бағасы және қоймада бары. ") . $kind . ($p['spec'] !== '' ? ", {$p['spec']}" : '')
+    $desc = t("$full в Актау: цена и наличие. ", "$full Ақтауда, бағасы. ") . $kind . ($p['spec'] !== '' ? ", {$p['spec']}" : '')
         . t('. Подбор по VIN и заказ в WhatsApp. Рынок Алем-Т, 21 мкр.', '. VIN бойынша таңдау және WhatsApp-та тапсырыс. Алем-Т базары, 21 ш/а.');
     $crumbs[] = [good_name($p), $url];
     $facts = array_filter([
@@ -64,7 +65,7 @@ if ($p) {
     usort($more, function ($a, $b) use ($p) { return ($b['grade'] === $p['grade']) <=> ($a['grade'] === $p['grade']); });
     $more = array_slice($more, 0, 4);
 } else {
-    $title = t("$name для Toyota и Lexus в Актау: цены и наличие", "Ақтауда Toyota және Lexus үшін $low: бағасы және қоймада бары") . ' | Standard';
+    $title = t("$name для Toyota и Lexus в Актау, цены", "Ақтауда Toyota, Lexus үшін $low, бағасы");
     $grades = array_values(array_unique(array_column($items, 'grade')));
     $brands = array_values(array_unique(array_column($items, 'brand')));
     $volNums = array_unique(array_column($items, 'vol'));
@@ -74,6 +75,8 @@ if ($p) {
         . ($brands ? ': ' . implode(', ', array_slice($brands, 0, 4)) : '')
         . t('. Подбор по VIN и заказ в WhatsApp. Рынок Алем-Т, 21 мкр.', '. VIN бойынша таңдау және WhatsApp-та тапсырыс. Алем-Т базары, 21 ш/а.');
 }
+
+if (mb_strlen($title) <= 54) $title .= ' | Standard'; // длиннее поиск обрежет
 
 $ld = [['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => array_map(function ($c, $n) use ($site) {
     return ['@type' => 'ListItem', 'position' => $n + 1, 'name' => $c[0], 'item' => $site . $c[1]];
@@ -133,19 +136,19 @@ $help = WA . '?text=' . rawurlencode(t('Здравствуйте! Подскаж
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/fira-sans-extra-condensed-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fira-sans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=8">
 </head>
 <body>
 <div id="top" class="page <?= t('', 'kk') ?>" data-tpl-class="page {{themeCls}} {{langCls}}">
 
   <header class="hd">
     <div class="wrap hd-in">
-      <a href="/" class="logo d" aria-label="<?= t('Standard, на главную', 'Standard, басты бетке') ?>">Standard<i aria-hidden="true"></i></a>
+      <a href="<?= $home ?>" class="logo d" aria-label="<?= t('Standard, на главную', 'Standard, басты бетке') ?>">Standard<i aria-hidden="true"></i></a>
       <nav class="nav" id="nav" aria-label="<?= t('Разделы сайта', 'Сайт бөлімдері') ?>">
-        <a href="/#zapchasti"><?= t('Запчасти', 'Бөлшектер') ?></a>
-        <a href="/#modeli"><?= t('Модели', 'Модельдер') ?></a>
+        <a href="<?= $home ?>#zapchasti"><?= t('Запчасти', 'Бөлшектер') ?></a>
+        <a href="<?= $home ?>#modeli"><?= t('Модели', 'Модельдер') ?></a>
         <a href="<?= sec_url('oil') ?>" aria-current="true"><?= t('Масла', 'Майлар') ?></a>
-        <a href="/#kontakty"><?= t('Контакты', 'Байланыс') ?></a>
+        <a href="<?= $home ?>#kontakty"><?= t('Контакты', 'Байланыс') ?></a>
         <button type="button" class="nav-t" data-tpl-text="{{a11y.theme}}"><?= t('Включить светлую тему', 'Ашық тақырыпты қосу') ?></button>
       </nav>
       <div class="tools">
@@ -171,7 +174,7 @@ $help = WA . '?text=' . rawurlencode(t('Здравствуйте! Подскаж
   </header>
 
   <main class="wrap kat">
-    <nav class="crumbs m" aria-label="Навигация"><a href="/"><?= t('Главная', 'Басты бет') ?></a><span aria-hidden="true">/</span><?php
+    <nav class="crumbs m" aria-label="Навигация"><a href="<?= $home ?>"><?= t('Главная', 'Басты бет') ?></a><span aria-hidden="true">/</span><?php
       if ($p): ?><a href="<?= sec_url($sec) ?>"><?= h($name) ?></a><span aria-hidden="true">/</span><?php endif
       ?><span aria-current="page"><?= h($p ? good_name($p) : $name) ?></span></nav>
 <?php if ($p): ?>
@@ -279,7 +282,7 @@ $help = WA . '?text=' . rawurlencode(t('Здравствуйте! Подскаж
   </footer>
 
 </div>
-<script src="/app.js?v=8"></script>
+<script src="/app.js?v=9"></script>
 <?php if (!$p && $items): ?>
 <script src="/assets/katalog.js?v=1"></script>
 <?php endif ?>

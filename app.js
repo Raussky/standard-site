@@ -3,11 +3,15 @@
 
   var PHONE = '77756107077';
   var html = document.documentElement;
-  // Язык помним только для страниц с выбором языка: страницы моделей всегда на русском
-  var saved = null;
-  try { saved = localStorage.getItem('lang'); } catch (e) { /* хранилище закрыто в настройках браузера */ }
-  var start = html.lang === 'kk' || (saved === 'kk' && document.querySelector('.seg button')) ? 'kk' : 'ru';
-  var S = { lang: start, dark: true, brand: 'Toyota', model: '', vin: '', part: '', hot: -1 };
+  // Язык задан адресом. Кто выбрал казахский, попадёт на него и с главного адреса.
+  // Поисковый бот выбора не хранит, поэтому видит обе главные
+  try {
+    document.querySelectorAll('.seg a').forEach(function (a) {
+      a.addEventListener('click', function () { localStorage.setItem('lang', a.hreflang); });
+    });
+    if (location.pathname === '/' && localStorage.getItem('lang') === 'kk') location.replace('/kk/' + location.hash);
+  } catch (e) { /* хранилище закрыто в настройках браузера */ }
+  var S = { lang: html.lang, dark: true, brand: 'Toyota', model: '', vin: '', part: '', hot: -1 };
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var $ = function (sel) { return document.querySelector(sel); };
   // Страница модели задаёт марку и модель заранее: <div class="page" data-brand="Toyota" data-model="Camry">
@@ -74,10 +78,6 @@
       brake: L('/tormoznaya-zhidkost/', '/kk/tormoznaya-zhidkost/'),
       isDark: dark,
       isLight: !dark,
-      isRu: !kk,
-      isKk: kk,
-      ruCls: kk ? '' : 'on',
-      kkCls: kk ? 'on' : '',
       a11y: {
         nav: L('Разделы сайта', 'Сайт бөлімдері'),
         menu: L('Меню', 'Мәзір'),
@@ -168,8 +168,6 @@
 
   function render() {
     var V = values();
-    html.lang = S.lang;
-    if ($('.seg')) try { localStorage.setItem('lang', S.lang); } catch (e) { /* не запомнится, и ладно */ }
     bindings.forEach(function (b) {
       var val = fill(b.tpl, V);
       if (b.text && b.el) {
@@ -193,12 +191,6 @@
   }
 
   function wire() {
-    var seg = document.querySelectorAll('.seg button');
-    if (seg.length) {
-      seg[0].addEventListener('click', function () { set({ lang: 'ru' }); });
-      seg[1].addEventListener('click', function () { set({ lang: 'kk' }); });
-    }
-
     // Меню на узких экранах: закрывается ссылкой, нажатием мимо и клавишей Esc
     var menu = $('.menu'), nav = $('.nav');
     if (menu) {
