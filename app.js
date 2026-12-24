@@ -2,7 +2,12 @@
   'use strict';
 
   var PHONE = '77756107077';
-  var S = { lang: 'ru', dark: true, brand: 'Toyota', model: '', vin: '', part: '', hot: -1 };
+  var html = document.documentElement;
+  // Язык помним только для страниц с выбором языка: страницы моделей всегда на русском
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) { /* хранилище закрыто в настройках браузера */ }
+  var start = html.lang === 'kk' || (saved === 'kk' && document.querySelector('.seg button')) ? 'kk' : 'ru';
+  var S = { lang: start, dark: true, brand: 'Toyota', model: '', vin: '', part: '', hot: -1 };
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var $ = function (sel) { return document.querySelector(sel); };
   // Страница модели задаёт марку и модель заранее: <div class="page" data-brand="Toyota" data-model="Camry">
@@ -65,6 +70,7 @@
     var V = {
       themeCls: dark ? '' : 'light',
       langCls: kk ? 'kk' : '',
+      oils: L('/motornoe-maslo/', '/kk/motornoe-maslo/'),
       isDark: dark,
       isLight: !dark,
       isRu: !kk,
@@ -73,6 +79,7 @@
       kkCls: kk ? 'on' : '',
       a11y: {
         nav: L('Разделы сайта', 'Сайт бөлімдері'),
+        menu: L('Меню', 'Мәзір'),
         lang: L('Язык', 'Тіл'),
         theme: L(dark ? 'Включить светлую тему' : 'Включить тёмную тему', dark ? 'Ашық тақырыпты қосу' : 'Қараңғы тақырыпты қосу'),
         models: L('Модели, на которые подбираем запчасти', 'Бөлшек таңдайтын модельдер'),
@@ -160,7 +167,8 @@
 
   function render() {
     var V = values();
-    document.documentElement.lang = S.lang;
+    html.lang = S.lang;
+    if ($('.seg')) try { localStorage.setItem('lang', S.lang); } catch (e) { /* не запомнится, и ладно */ }
     bindings.forEach(function (b) {
       var val = fill(b.tpl, V);
       if (b.text && b.el) {
@@ -190,8 +198,25 @@
       seg[1].addEventListener('click', function () { set({ lang: 'kk' }); });
     }
 
+    // Меню на узких экранах: закрывается ссылкой, нажатием мимо и клавишей Esc
+    var menu = $('.menu'), nav = $('.nav');
+    if (menu) {
+      var openMenu = function (on) {
+        nav.classList.toggle('open', on);
+        menu.setAttribute('aria-expanded', on);
+      };
+      document.addEventListener('click', function (e) {
+        openMenu(menu.contains(e.target) && !nav.classList.contains('open'));
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' || !nav.classList.contains('open')) return;
+        openMenu(false);
+        menu.focus();
+      });
+    }
+
     // Смена темы: новая тема раскрывается кругом от кнопки, как свет фар
-    document.querySelector('.ico').addEventListener('click', function (e) {
+    var switchTheme = function (e) {
       var flip = function () { set({ dark: !S.dark }); };
       if (!document.startViewTransition || reduced.matches) return flip();
       var r = e.currentTarget.getBoundingClientRect();
@@ -203,7 +228,8 @@
           { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)', pseudoElement: '::view-transition-new(root)' }
         );
       });
-    });
+    };
+    document.querySelectorAll('.ico:not(.menu), .nav-t').forEach(function (b) { b.addEventListener('click', switchTheme); });
 
     var brands = document.querySelectorAll('.bseg button');
     if (brands.length) {

@@ -430,7 +430,7 @@ def page(m):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/fira-sans-extra-condensed-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fira-sans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 </head>
 <body>
 <!-- Сгенерировано tools/build_models.py. Правки вносите в скрипт. -->
@@ -439,9 +439,10 @@ def page(m):
   <header class="hd">
     <div class="wrap hd-in">
       <a href="/" class="logo d" aria-label="Standard, на главную">Standard<i aria-hidden="true"></i></a>
-      <nav class="nav" aria-label="Разделы сайта">
+      <nav class="nav" id="nav" aria-label="Разделы сайта">
         <a href="#detali-modeli">Запчасти</a>
         <a href="/#modeli">Модели</a>
+        <a href="/motornoe-maslo/">Масла</a>
         <a href="#voprosy">Вопросы</a>
         <a href="#kontakty">Контакты</a>
       </nav>
@@ -455,6 +456,9 @@ def page(m):
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19L4 20z"></path></svg>
           <span>WhatsApp</span>
         </a>
+        <button type="button" class="ico menu" aria-expanded="false" aria-controls="nav" aria-label="Меню">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -590,7 +594,7 @@ def page(m):
   </footer>
 
 </div>
-<script src="/app.js?v=6"></script>
+<script src="/app.js?v=7"></script>
 </body>
 </html>
 '''

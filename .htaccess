@@ -3,14 +3,17 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://stdparts.kz%{REQUEST_URI} [L,R=301]
 
-# /index.html и /модель/index.html — дубли адресов без index.html
-RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+# /index.html, /модель/index.html и /каталог/index.php — дубли адресов без имени файла
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.(?:html|php)[\s?] [NC]
 RewriteRule ^ /%1 [L,R=301]
+
+# Каталог: /motornoe-maslo/, страница товара /motornoe-maslo/toyota-5w-30-4l/ и то же с /kk/ впереди
+RewriteRule ^(?:(kk)/)?(motornoe-maslo|tormoznaya-zhidkost)/(?:([a-z0-9-]+)/?)?$ /$2/index.php?lang=$1&t=$3 [L]
 
 ErrorDocument 404 /404.html
 
-# Исходники генератора лежат в репозитории, но наружу их не отдаём
-RedirectMatch 404 ^/tools/
+# Исходники генератора, код каталога и его данные наружу не отдаём
+RedirectMatch 404 ^/(tools|lib|data)/
 
 # CSS и JS подключены с ?v=N, поэтому их можно кешировать надолго
 AddType font/woff2 .woff2

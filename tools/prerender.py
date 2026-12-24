@@ -57,11 +57,11 @@ def values(brand, model):
         return wa(hello + 'Интересует ' + name + '. Авто: ' + (car if model else ''))
 
     V = {
-        'themeCls': '', 'langCls': '',
+        'themeCls': '', 'langCls': '', 'oils': '/motornoe-maslo/',
         'isDark': True, 'isLight': False, 'isRu': True, 'isKk': False,
         'ruCls': 'on', 'kkCls': '',
         'a11y': {
-            'nav': 'Разделы сайта', 'lang': 'Язык', 'theme': 'Включить светлую тему',
+            'nav': 'Разделы сайта', 'menu': 'Меню', 'lang': 'Язык', 'theme': 'Включить светлую тему',
             'models': 'Модели, на которые подбираем запчасти',
             'scene': 'Белая Toyota Camry едет по трассе в степи на закате',
             'map': 'Магазин Standard на карте 2ГИС',
