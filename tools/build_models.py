@@ -526,7 +526,7 @@ def page(m):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/fira-sans-extra-condensed-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 {KK_FONT if LANG == "kk" else ""}<link rel="preload" href="/assets/fonts/fira-sans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=8">
+<link rel="stylesheet" href="/assets/site.css?v=9">
 </head>
 <body>
 <!-- Сгенерировано tools/build_models.py. Правки вносите в скрипт. -->
@@ -572,7 +572,7 @@ def page(m):
         <p class="aka m">{escape(m['aka'])}</p>
         <p class="lead">{escape(m['intro'])}</p>
         <div class="facts">
-          <a class="fact" href="https://2gis.kz/aktau/firm/70000001050197102" target="_blank" rel="noopener"><span class="d">5.0</span><span>{t('оценка в 2ГИС', '2ГИС-тегі баға')}</span></a>
+          <a class="fact" href="https://2gis.kz/aktau/firm/70000001050197102" target="_blank" rel="noopener"><span class="d">5.0</span><span>{t('оценка в 2ГИС', '2ГИС-тегі рейтинг')}</span></a>
           <div class="fact"><span class="d">09–18</span><span>{t('время работы', 'жұмыс уақыты')}</span></div>
           <div class="fact"><span class="d">VIN</span><span>{t('подбор по номеру кузова', 'шанақ нөмірі бойынша таңдау')}</span></div>
         </div>

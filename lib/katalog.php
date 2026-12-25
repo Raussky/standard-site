@@ -136,7 +136,7 @@ $help = WA . '?text=' . rawurlencode(t('Здравствуйте! Подскаж
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/fira-sans-extra-condensed-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fira-sans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=8">
+<link rel="stylesheet" href="/assets/site.css?v=9">
 </head>
 <body>
 <div id="top" class="page <?= t('', 'kk') ?>" data-tpl-class="page {{themeCls}} {{langCls}}">
@@ -207,7 +207,7 @@ $help = WA . '?text=' . rawurlencode(t('Здравствуйте! Подскаж
 <?php else: ?>
     <h1 class="kat-h"><?= h(t("$name для Toyota и Lexus в Актау", "Ақтауда Toyota және Lexus үшін $low")) ?></h1>
     <p class="kat-t d"><?= t('Масла и жидкости', 'Майлар мен сұйықтықтар') ?><span class="sq" aria-hidden="true"></span></p>
-    <p class="kat-l"><?= t('Цена и наличие указаны на бирке, заказ открывается в WhatsApp.', 'Бағасы мен қоймада бары биркада жазылған, тапсырыс WhatsApp-та ашылады.') ?></p>
+    <p class="kat-l"><?= t('Цена и наличие указаны на бирке, заказ открывается в WhatsApp.', 'Бағасы мен қоймада бар-жоғы биркада жазылған, тапсырыс WhatsApp-та ашылады.') ?></p>
 
     <nav class="doors" aria-label="<?= t('Раздел каталога', 'Каталог бөлімі') ?>">
 <?php foreach (SECTIONS as $k => $_): ?>
@@ -233,11 +233,11 @@ $help = WA . '?text=' . rawurlencode(t('Здравствуйте! Подскаж
 <?php endif ?>
     <div class="none"<?= $items ? ' hidden' : '' ?>>
       <p><?= $items
-        ? t('Такого сочетания сейчас нет на полке. Сбросьте фильтры или спросите, привезём под заказ.', 'Мұндай тауар қазір сөреде жоқ. Сүзгілерді тазартыңыз немесе сұраңыз, тапсырыспен әкелеміз.')
+        ? t('Такого сочетания сейчас нет на полке. Сбросьте фильтры или спросите, привезём под заказ.', 'Мұндай тауар қазір сөреде жоқ. Таңдауды тазартыңыз немесе сұраңыз, тапсырыспен әкелеміз.')
         : t('Каталог сейчас заполняем. Напишите в WhatsApp, ответим, что есть в наличии и сколько стоит.', 'Каталогты қазір толтырып жатырмыз. WhatsApp-қа жазыңыз, қоймада не бар екенін және бағасын айтамыз.') ?></p>
       <div class="cta">
 <?php if ($items): ?>
-        <button type="button" class="btn btn-s" id="reset"><?= t('Сбросить фильтры', 'Сүзгілерді тазарту') ?></button>
+        <button type="button" class="btn btn-s" id="reset"><?= t('Сбросить фильтры', 'Таңдауды тазарту') ?></button>
 <?php endif ?>
         <a class="btn btn-p" href="<?= h($help) ?>" target="_blank" rel="noopener"><?= t('Спросить в WhatsApp', 'WhatsApp-та сұрау') ?></a>
       </div>

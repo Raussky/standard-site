@@ -73,7 +73,7 @@ $toast = $err ? '' : ([
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/assets/icon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=8">
+<link rel="stylesheet" href="/assets/site.css?v=9">
 <link rel="stylesheet" href="/assets/admin.css?v=3">
 </head>
 <body>

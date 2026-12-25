@@ -39,7 +39,7 @@ function sec_name(string $sec): string
 function grade_hint(string $sec, string $grade): string
 {
     $n = SECTIONS[$sec]['grades'][$grade];
-    return $sec === 'oil' ? t("пуск до −$n °C", "−$n °C-қа дейін") : t("кипит от $n °C", "$n °C-тан қайнайды");
+    return $sec === 'oil' ? t("пуск до −$n °C", "−$n °C-қа дейін") : t("кипит от $n °C", "$n °C-тан бастап қайнайды");
 }
 
 function sec_url(string $sec, string $id = '', string $lang = LANG): string

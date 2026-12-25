@@ -558,7 +558,7 @@ a.fact:hover .d{color:var(--signal-text)}
 .good-st.in{color:#1F7A4D}
 .good-st.in::before{background:currentColor}
 .good-c{font:600 28px/1 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;white-space:nowrap}
-.good-c.ask{font-size:23px;line-height:28px}
+.good-c.ask{font-size:23px;line-height:28px;white-space:normal}
 .none{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:20px;padding:clamp(24px,4vw,48px);border:1px dashed var(--muted);border-radius:10px}
 .none p{max-width:30em}
 .kat-vin{padding:clamp(40px,5vw,72px) 0}
